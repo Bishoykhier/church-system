@@ -1,6 +1,6 @@
 # Orthodox Church System
 
-The plan lives in [SPEC.md](SPEC.md) and [PRD.md](PRD.md). So far, only the backend foundations exist.
+The plan lives in [SPEC.md](SPEC.md) and [PRD.md](PRD.md). So far, the backend has its foundations, accounts and roles, with no screens yet.
 
 **Use made-up data only.** No real member data goes in until the launch conditions in `SPEC.md` are met.
 
@@ -30,6 +30,8 @@ uv run python manage.py migrate
 uv run python manage.py seed_test_data
 ```
 
+This creates fake churches and one fake user for each role. It prints each new user's random password once, so copy any you need.
+
 ## Everyday commands
 
 Run these from the `backend` folder, with the database started.
@@ -57,6 +59,16 @@ After changing translations in `locale/`, rebuild them:
 ```bash
 uv run python manage.py compilemessages --ignore=.venv
 ```
+
+Change someone's role. Add `--publisher` to name office staff or a priest as a publisher:
+
+```bash
+uv run python manage.py set_role fake.member@example.test servant
+```
+
+## Signing in during development
+
+Emails aren't really sent during development. They're printed in the server's log, including the sign-in codes that staff, priests and servants need. The API is under `/api/auth/`, and `backend/accounts/urls.py` lists its endpoints.
 
 ## Backups
 

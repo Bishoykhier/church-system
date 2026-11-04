@@ -4,6 +4,9 @@ import sys
 
 
 def main():
+    # Windows consoles often can't print Arabic by default, which would crash development emails.
+    sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="backslashreplace")
     os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
     from django.core.management import execute_from_command_line
 

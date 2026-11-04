@@ -41,6 +41,8 @@ The system is two front ends sharing one custom Django API and one PostgreSQL da
 | Database | PostgreSQL | Every church-owned record carries a church ID from day one |
 | Hosting | Managed cloud in a nearby region such as the EU | Encrypted storage and automatic backups; needs legal clearance first |
 | Sign-in | Email and password, plus a code sent by email for staff, priests and servants | Members use a password only; under-18s without email use a guardian-issued username |
+| Staying signed in | Server-stored sessions: a secure cookie on the website, an opaque token in the app | Suspending or closing an account cuts access on the next request; members stay signed in for 30 days, and staff, priests and servants for 24 hours |
+| Email | Django's standard email system; development prints emails to the server log | The real provider gets chosen with hosting |
 | Languages | Arabic and English | Full right-to-left layout; names stored in both scripts |
 | Notifications | Push on the app, feed on the website | Used for posts in stage 1 |
 
@@ -206,6 +208,10 @@ These need an answer before the work that depends on them starts.
 - [ ] Check whether existing curriculum materials need a publisher's permission.
 - [ ] Decide whether a guardian can see a child's confession-father link.
 - [ ] Decide whether priests can see exam results and class attendance.
+- [ ] Choose an email provider, at the same time as hosting.
+- [ ] Decide who may assign roles. For now, it takes a server command, with no API.
+- [ ] Send password-reset emails in the background before launch, so response time can't reveal which addresses have accounts.
+- [ ] Ask the security reviewer about the sign-in limit: someone can block an account's sign-in for up to an hour by repeatedly failing on purpose.
 
 **Assumptions to confirm:**
 

@@ -185,6 +185,7 @@ Priority key: **Must** is required for launch, **Should** is expected but can sl
 | Area | Requirement |
 | --- | --- |
 | Security | Every access rule is enforced by the backend, with automated tests for each rule |
+| Security | Sign-in, code and reset attempts are rate limited, and suspending or closing an account cuts access on the next request |
 | Security | An independent review passes with no serious findings open before real data goes in, and is repeated before stage 2 |
 | Privacy | Each role sees the least it needs, and sensitive access is logged |
 | Legal | An Egyptian lawyer confirms consent wording, religious and children's data handling, keeping sacrament entries after someone leaves, and whether data can be stored outside Egypt |
@@ -228,3 +229,5 @@ The legal points in this document are an unverified working understanding of Egy
 - Can priests see exam results and class attendance?
 - Who writes and enters the curriculum, and do existing materials need a publisher's permission?
 - How does office-assisted registration work?
+- Which email provider will the system use? This gets decided with hosting.
+- Who may assign roles? For now, it takes a server command, with no API.

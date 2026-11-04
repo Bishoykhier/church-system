@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-05 00:19+0200\n"
+"POT-Creation-Date: 2026-11-05 00:32+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,6 +17,38 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Your sign-in code"
+msgstr ""
+
+#, python-brace-format
+msgid "Your sign-in code is {code}. It expires in 10 minutes. If you did not try to sign in, change your password."
+msgstr ""
+
+msgid "Reset your password"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"Use this link to reset your password. It expires in 1 hour: {link}\n"
+"If you did not ask for this, you can ignore this email."
+msgstr ""
+
+msgid "Confirm your new email address"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"Use this link to confirm your new email address. It expires in 1 hour: {link}\n"
+"If you did not ask for this, you can ignore this email."
+msgstr ""
+
+msgid "Your email address was changed"
+msgstr ""
+
+msgid "The email address for your account was changed. If this was not you, contact the church office right away."
+msgstr ""
+
 msgid "Pending"
 msgstr ""
 
@@ -27,6 +59,36 @@ msgid "Suspended"
 msgstr ""
 
 msgid "Closed"
+msgstr ""
+
+msgid "Member"
+msgstr ""
+
+msgid "Servant"
+msgstr ""
+
+msgid "Office staff"
+msgstr ""
+
+msgid "Priest"
+msgstr ""
+
+msgid "The sign-in details are not correct."
+msgstr ""
+
+msgid "The code is not correct or has expired."
+msgstr ""
+
+msgid "The current password is not correct."
+msgstr ""
+
+msgid "If that address has an account, we have sent a reset link."
+msgstr ""
+
+msgid "This link is not valid or has expired."
+msgstr ""
+
+msgid "Check the new address for a confirmation link."
 msgstr ""
 
 msgid "The service is unavailable."

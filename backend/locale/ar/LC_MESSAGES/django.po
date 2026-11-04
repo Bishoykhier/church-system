@@ -1,10 +1,45 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-05 00:19+0200\n"
+"POT-Creation-Date: 2026-11-05 00:32+0200\n"
 "Language: ar\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+msgid "Your sign-in code"
+msgstr "رمز تسجيل الدخول"
+
+#, python-brace-format
+msgid "Your sign-in code is {code}. It expires in 10 minutes. If you did not try to sign in, change your password."
+msgstr "رمز تسجيل الدخول الخاص بك هو {code}. تنتهي صلاحيته خلال 10 دقائق. إذا لم تحاول تسجيل الدخول، فغيّر كلمة المرور."
+
+msgid "Reset your password"
+msgstr "إعادة تعيين كلمة المرور"
+
+#, python-brace-format
+msgid ""
+"Use this link to reset your password. It expires in 1 hour: {link}\n"
+"If you did not ask for this, you can ignore this email."
+msgstr ""
+"استخدم هذا الرابط لإعادة تعيين كلمة المرور. تنتهي صلاحيته خلال ساعة واحدة: {link}\n"
+"إذا لم تطلب ذلك، يمكنك تجاهل هذه الرسالة."
+
+msgid "Confirm your new email address"
+msgstr "تأكيد عنوان بريدك الإلكتروني الجديد"
+
+#, python-brace-format
+msgid ""
+"Use this link to confirm your new email address. It expires in 1 hour: {link}\n"
+"If you did not ask for this, you can ignore this email."
+msgstr ""
+"استخدم هذا الرابط لتأكيد عنوان بريدك الإلكتروني الجديد. تنتهي صلاحيته خلال ساعة واحدة: {link}\n"
+"إذا لم تطلب ذلك، يمكنك تجاهل هذه الرسالة."
+
+msgid "Your email address was changed"
+msgstr "تم تغيير عنوان بريدك الإلكتروني"
+
+msgid "The email address for your account was changed. If this was not you, contact the church office right away."
+msgstr "تم تغيير عنوان البريد الإلكتروني لحسابك. إذا لم تكن أنت من فعل ذلك، فاتصل بمكتب الكنيسة فورًا."
 
 msgid "Pending"
 msgstr "قيد المراجعة"
@@ -17,6 +52,39 @@ msgstr "موقوف"
 
 msgid "Closed"
 msgstr "مغلق"
+
+msgid "Member"
+msgstr "عضو"
+
+msgid "Servant"
+msgstr "خادم"
+
+msgid "Office staff"
+msgstr "موظف مكتب"
+
+msgid "Priest"
+msgstr "كاهن"
+
+msgid "The sign-in details are not correct."
+msgstr "بيانات تسجيل الدخول غير صحيحة."
+
+msgid "We could not send your sign-in code. Try again shortly."
+msgstr "تعذّر إرسال رمز تسجيل الدخول. حاول مرة أخرى بعد قليل."
+
+msgid "The code is not correct or has expired."
+msgstr "الرمز غير صحيح أو انتهت صلاحيته."
+
+msgid "The current password is not correct."
+msgstr "كلمة المرور الحالية غير صحيحة."
+
+msgid "If that address has an account, we have sent a reset link."
+msgstr "إذا كان هذا العنوان مرتبطًا بحساب، فقد أرسلنا رابط إعادة التعيين."
+
+msgid "This link is not valid or has expired."
+msgstr "هذا الرابط غير صالح أو انتهت صلاحيته."
+
+msgid "Check the new address for a confirmation link."
+msgstr "تحقق من العنوان الجديد للعثور على رابط التأكيد."
 
 msgid "The service is unavailable."
 msgstr "الخدمة غير متاحة."

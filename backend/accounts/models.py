@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
 from django.contrib.auth.models import PermissionsMixin
 from django.contrib.auth.validators import UnicodeUsernameValidator
@@ -6,16 +7,17 @@ from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
 
 from churches.models import ChurchOwnedModel, ChurchOwnedQuerySet
+from core.models import BaseModel
 
 
-def _normalize(value):
+def normalize_identifier(value):
     """Lowercase a login identifier, and store a blank one as empty (NULL)."""
     return value.strip().lower() or None if value else None
 
 
 class UserManager(BaseUserManager.from_queryset(ChurchOwnedQuerySet)):
     def get_by_natural_key(self, email):
-        return self.get(email=_normalize(email))
+        return self.get(email=normalize_identifier(email))
 
     def create_user(self, church, email=None, username=None, password=None, **extra_fields):
         user = self.model(church=church, email=email, username=username, **extra_fields)
@@ -37,6 +39,12 @@ class User(AbstractBaseUser, PermissionsMixin, ChurchOwnedModel):
         SUSPENDED = "suspended", _("Suspended")
         CLOSED = "closed", _("Closed")
 
+    class Role(models.TextChoices):
+        MEMBER = "member", _("Member")
+        SERVANT = "servant", _("Servant")
+        OFFICE = "office", _("Office staff")
+        PRIEST = "priest", _("Priest")
+
     email = models.EmailField(unique=True, null=True, blank=True)
     username = models.CharField(
         max_length=150,
@@ -46,6 +54,8 @@ class User(AbstractBaseUser, PermissionsMixin, ChurchOwnedModel):
         validators=[UnicodeUsernameValidator()],
     )
     status = models.CharField(max_length=10, choices=Status.choices, default=Status.PENDING)
+    role = models.CharField(max_length=10, choices=Role.choices, default=Role.MEMBER)
+    is_publisher = models.BooleanField(default=False)
     is_staff = models.BooleanField(default=False)
 
     objects = UserManager()
@@ -65,10 +75,37 @@ class User(AbstractBaseUser, PermissionsMixin, ChurchOwnedModel):
     def is_active(self):
         return self.status == self.Status.ACTIVE
 
+    @property
+    def requires_email_code(self):
+        return self.role != self.Role.MEMBER or self.is_staff or self.is_superuser
+
+    def close(self):
+        """Close the account. Its sessions stop working because it is no longer active."""
+        self.status = self.Status.CLOSED
+        self.save(update_fields=["status", "updated_at"])
+        self.auth_token_set.all().delete()
+        self.login_challenges.all().delete()
+
     def save(self, *args, **kwargs):
-        self.email = _normalize(self.email)
-        self.username = _normalize(self.username)
+        self.email = normalize_identifier(self.email)
+        self.username = normalize_identifier(self.username)
         super().save(*args, **kwargs)
 
     def __str__(self):
         return self.email or self.username
+
+
+class LoginChallenge(BaseModel):
+    """A pending email code. Only a keyed hash of the code is ever stored."""
+
+    class Client(models.TextChoices):
+        WEB = "web", "Website"
+        MOBILE = "mobile", "Mobile app"
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="login_challenges"
+    )
+    code_hash = models.CharField(max_length=128)
+    client = models.CharField(max_length=6, choices=Client.choices)
+    expires_at = models.DateTimeField()
+    attempts = models.PositiveSmallIntegerField(default=0)
