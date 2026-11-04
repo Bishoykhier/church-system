@@ -99,7 +99,11 @@ Priority key: **Must** is required for launch, **Should** is expected but can sl
 | R7 | Log who changed or viewed sensitive data, and when | Must |
 | R8 | Staff can search and maintain person and family records | Must |
 | R9 | An email change takes effect only after the member re-enters their password and clicks a confirmation link sent to the new address; the old address gets a notice, and the change is logged | Must |
-| R10 | When a person leaves or asks to be removed, their account closes and their contact details and family links are removed; sacrament entries stay, restricted to office staff and priests, subject to legal advice; after a death, the account closes and church records stay | Must |
+| R10 | When a person leaves or asks to be removed, their account closes, and their contact details, family links, date of birth, gender and login email are removed; names and sacrament entries stay, restricted to office staff and priests, subject to legal advice; after a death, the account closes and church records stay | Must |
+| R11 | Adult family members see each other's names and contact details only; a marriage record is visible to both spouses | Must |
+| R12 | Nobody approves a change to their own records, and an out-of-date request can't overwrite a newer correction | Must |
+| R13 | The register refuses anyone under 18 until stage 2 | Must |
+| R14 | Staff can find a person by Arabic or English name, including Arabic spelling variants | Must |
 
 **Acceptance criteria**
 
@@ -231,3 +235,4 @@ The legal points in this document are an unverified working understanding of Egy
 - How does office-assisted registration work?
 - Which email provider will the system use? This gets decided with hosting.
 - Who may assign roles? For now, it takes a server command, with no API.
+- Who oversees the audit log? For now, reading it takes a server command, with no API.

@@ -86,6 +86,14 @@ class User(AbstractBaseUser, PermissionsMixin, ChurchOwnedModel):
         self.auth_token_set.all().delete()
         self.login_challenges.all().delete()
 
+    def remove_login_details(self):
+        """Close the account and remove its email, for someone who has left the church."""
+        self.close()
+        self.email = None
+        self.username = f"closed-{self.pk}"
+        self.set_unusable_password()
+        self.save(update_fields=["email", "username", "password", "updated_at"])
+
     def save(self, *args, **kwargs):
         self.email = normalize_identifier(self.email)
         self.username = normalize_identifier(self.username)

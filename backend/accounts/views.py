@@ -37,6 +37,8 @@ from accounts.throttles import (
     ResetAccountThrottle,
     SensitiveUserThrottle,
 )
+from audit import services as audit
+from register.models import Person
 
 User = get_user_model()
 
@@ -136,11 +138,13 @@ class LoginVerifyView(PublicView):
 
 class LogoutView(APIView):
     def post(self, request):
+        user = request.user
         if isinstance(request.auth, get_token_model()):
             request.auth.delete()
         else:
             django_logout(request._request)
-        security_log.info("logout user=%s", request.user.pk)
+        security_log.info("logout user=%s", user.pk)
+        audit.record(user, "logout", user)
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
@@ -163,10 +167,12 @@ class PasswordChangeView(APIView):
             )
         _check_new_password(data["new_password"], user)
 
-        user.set_password(data["new_password"])
-        user.save(update_fields=["password", "updated_at"])
         is_token = isinstance(request.auth, get_token_model())
-        services.revoke_tokens(user, keep=request.auth if is_token else None)
+        with transaction.atomic():
+            user.set_password(data["new_password"])
+            user.save(update_fields=["password", "updated_at"])
+            services.revoke_tokens(user, keep=request.auth if is_token else None)
+            audit.record(user, "password.changed", user)
         if not is_token:
             update_session_auth_hash(request._request, user)
         security_log.info("password.changed user=%s", user.pk)
@@ -210,9 +216,11 @@ class PasswordResetConfirmView(PublicView):
             )
         _check_new_password(data["new_password"], user)
 
-        user.set_password(data["new_password"])
-        user.save(update_fields=["password", "updated_at"])
-        services.revoke_tokens(user)
+        with transaction.atomic():
+            user.set_password(data["new_password"])
+            user.save(update_fields=["password", "updated_at"])
+            services.revoke_tokens(user)
+            audit.record(user, "password.reset", user)
         security_log.info("password.reset_done user=%s", user.pk)
         return Response(status=status.HTTP_204_NO_CONTENT)
 
@@ -266,6 +274,11 @@ class EmailChangeConfirmView(PublicView):
         try:
             with transaction.atomic():
                 user.save(update_fields=["email", "updated_at"])
+                person = Person.objects.filter(user=user).first()
+                if person is not None:
+                    person.email = user.email
+                    person.save(update_fields=["email", "updated_at"])
+                audit.record(user, "email.changed", user, fields=["email"])
         except IntegrityError:
             return invalid
         security_log.info("email.changed user=%s", user.pk)

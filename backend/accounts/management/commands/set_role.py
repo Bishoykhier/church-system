@@ -1,8 +1,10 @@
 from django.contrib.auth import get_user_model
 from django.core.management.base import BaseCommand, CommandError
+from django.db import transaction
 
 from accounts.models import normalize_identifier
 from accounts.services import security_log
+from audit import services as audit
 
 User = get_user_model()
 
@@ -30,7 +32,9 @@ class Command(BaseCommand):
 
         user.role = options["role"]
         user.is_publisher = options["publisher"]
-        user.save(update_fields=["role", "is_publisher", "updated_at"])
+        with transaction.atomic():
+            user.save(update_fields=["role", "is_publisher", "updated_at"])
+            audit.record(None, "role.changed", user, fields=["role", "is_publisher"])
         security_log.info(
             "role.changed user=%s role=%s publisher=%s", user.pk, user.role, user.is_publisher
         )

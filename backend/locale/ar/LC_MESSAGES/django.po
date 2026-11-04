@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-05 00:32+0200\n"
+"POT-Creation-Date: 2026-11-05 00:52+0200\n"
 "Language: ar\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
@@ -91,3 +91,84 @@ msgstr "الخدمة غير متاحة."
 
 msgid "The service is running."
 msgstr "الخدمة تعمل."
+
+msgid "Left"
+msgstr "غادر"
+
+msgid "Deceased"
+msgstr "متوفى"
+
+msgid "Male"
+msgstr "ذكر"
+
+msgid "Female"
+msgstr "أنثى"
+
+msgid "Baptism"
+msgstr "المعمودية"
+
+msgid "Chrismation"
+msgstr "الميرون"
+
+msgid "Marriage"
+msgstr "الزواج"
+
+msgid "Approved"
+msgstr "تمت الموافقة"
+
+msgid "Declined"
+msgstr "مرفوض"
+
+msgid "Cancelled"
+msgstr "ملغى"
+
+msgid "Enter a valid phone number."
+msgstr "أدخل رقم هاتف صحيحًا."
+
+msgid "The date can't be in the future."
+msgstr "لا يمكن أن يكون التاريخ في المستقبل."
+
+msgid "The register only holds adults for now."
+msgstr "يقتصر السجل على البالغين حاليًا."
+
+msgid "Only a marriage record can name a spouse."
+msgstr "يمكن ذكر الزوج أو الزوجة في سجل الزواج فقط."
+
+msgid "Give a spouse from the register or a name, not both."
+msgstr "اختر الزوج أو الزوجة من السجل أو اكتب الاسم، وليس كليهما."
+
+msgid "This person has a login, so only they can change this email."
+msgstr "لدى هذا الشخص حساب، لذا يمكنه وحده تغيير هذا البريد الإلكتروني."
+
+msgid "Give a name in Arabic or English."
+msgstr "أدخل اسمًا بالعربية أو الإنجليزية."
+
+msgid "A person can't be their own spouse."
+msgstr "لا يمكن أن يكون الشخص زوجًا لنفسه."
+
+msgid "A record's kind can't be changed by request."
+msgstr "لا يمكن تغيير نوع السجل عن طريق طلب."
+
+msgid "This request has already been reviewed."
+msgstr "تمت مراجعة هذا الطلب بالفعل."
+
+msgid "Someone else must review a change to your own records."
+msgstr "يجب أن يراجع شخص آخر أي تغيير في سجلاتك."
+
+msgid "This person is no longer active in the register."
+msgstr "لم يعد هذا الشخص نشطًا في السجل."
+
+msgid "The record has changed since this request was made."
+msgstr "تغيّر السجل منذ تقديم هذا الطلب."
+
+msgid "You don't have a record in the register yet."
+msgstr "ليس لديك سجل في الكنيسة بعد."
+
+msgid "This search can't be used."
+msgstr "لا يمكن استخدام هذا البحث."
+
+msgid "Search for at least 2 characters."
+msgstr "ابحث عن حرفين على الأقل."
+
+msgid "Choose a person."
+msgstr "اختر شخصًا."

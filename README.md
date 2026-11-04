@@ -1,6 +1,6 @@
 # Orthodox Church System
 
-The plan lives in [SPEC.md](SPEC.md) and [PRD.md](PRD.md). So far, the backend has its foundations, accounts and roles, with no screens yet.
+The plan lives in [SPEC.md](SPEC.md) and [PRD.md](PRD.md). So far, the backend has its foundations, accounts, roles and the register, with no screens yet.
 
 **Use made-up data only.** No real member data goes in until the launch conditions in `SPEC.md` are met.
 
@@ -30,7 +30,7 @@ uv run python manage.py migrate
 uv run python manage.py seed_test_data
 ```
 
-This creates fake churches and one fake user for each role. It prints each new user's random password once, so copy any you need.
+This creates fake churches, one fake user for each role, and fake register records. It prints each new user's random password once, so copy any you need.
 
 ## Everyday commands
 
@@ -64,6 +64,12 @@ Change someone's role. Add `--publisher` to name office staff or a priest as a p
 
 ```bash
 uv run python manage.py set_role fake.member@example.test servant
+```
+
+Read the audit log, newest first. You can filter with `--target`, `--actor`, `--since` and `--until`, and reading it is logged too:
+
+```bash
+uv run python manage.py read_audit_log --limit 20
 ```
 
 ## Signing in during development

@@ -20,6 +20,8 @@ INSTALLED_APPS = [
     "core",
     "churches",
     "accounts",
+    "audit",
+    "register",
 ]
 
 MIDDLEWARE = [

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-05 00:32+0200\n"
+"POT-Creation-Date: 2026-11-05 00:52+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -76,6 +76,9 @@ msgstr ""
 msgid "The sign-in details are not correct."
 msgstr ""
 
+msgid "We could not send your sign-in code. Try again shortly."
+msgstr ""
+
 msgid "The code is not correct or has expired."
 msgstr ""
 
@@ -95,4 +98,85 @@ msgid "The service is unavailable."
 msgstr ""
 
 msgid "The service is running."
+msgstr ""
+
+msgid "Left"
+msgstr ""
+
+msgid "Deceased"
+msgstr ""
+
+msgid "Male"
+msgstr ""
+
+msgid "Female"
+msgstr ""
+
+msgid "Baptism"
+msgstr ""
+
+msgid "Chrismation"
+msgstr ""
+
+msgid "Marriage"
+msgstr ""
+
+msgid "Approved"
+msgstr ""
+
+msgid "Declined"
+msgstr ""
+
+msgid "Cancelled"
+msgstr ""
+
+msgid "Enter a valid phone number."
+msgstr ""
+
+msgid "The date can't be in the future."
+msgstr ""
+
+msgid "The register only holds adults for now."
+msgstr ""
+
+msgid "Only a marriage record can name a spouse."
+msgstr ""
+
+msgid "Give a spouse from the register or a name, not both."
+msgstr ""
+
+msgid "This person has a login, so only they can change this email."
+msgstr ""
+
+msgid "Give a name in Arabic or English."
+msgstr ""
+
+msgid "A person can't be their own spouse."
+msgstr ""
+
+msgid "A record's kind can't be changed by request."
+msgstr ""
+
+msgid "This request has already been reviewed."
+msgstr ""
+
+msgid "Someone else must review a change to your own records."
+msgstr ""
+
+msgid "This person is no longer active in the register."
+msgstr ""
+
+msgid "The record has changed since this request was made."
+msgstr ""
+
+msgid "You don't have a record in the register yet."
+msgstr ""
+
+msgid "This search can't be used."
+msgstr ""
+
+msgid "Search for at least 2 characters."
+msgstr ""
+
+msgid "Choose a person."
 msgstr ""

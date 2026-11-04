@@ -93,6 +93,16 @@ Each person sees the least the role needs, and every rule is enforced by the bac
 
 **Other churches:** no user can ever see another church's data. Automated tests must prove this before stage 3.
 
+**Register rules:**
+
+- Adult family members see each other's names, phone, email and address. Date of birth and sacrament records stay private, except a marriage record, which both spouses see.
+- Nobody approves a change to their own records; someone else must.
+- Office staff and priests add and correct sacrament records directly, and it's logged. Change requests are for members.
+- The register refuses anyone under 18 until stage 2, so date of birth is required for now.
+- A record outside your reach, whether another person's or another church's, returns "not found" to staff, so a response never confirms that it exists.
+
+**Audit log:** it records every change, plus staff or priests viewing another person's record or searching the register. People viewing their own record isn't logged. Events hold field names but no old or new values, and a database trigger blocks changing or deleting them. Reading the log takes a server command, and that is logged too.
+
 ## Key flows
 
 Joining is the main security check in stage 1, because the office cannot know 2,000+ families by sight. The approval record logs who vouched and who approved. Everyone accepts the lawyer-approved consent wording before getting access, on the request form or at first sign-in after an invitation, and the date and wording version are recorded.
@@ -124,8 +134,8 @@ flowchart LR
 **Leaving or removal (stage 1)**
 
 1. A person leaves the church or asks to be removed, and the account is closed.
-2. Their contact details and family links are removed.
-3. Their sacrament entries stay, restricted to office staff and priests, subject to legal advice.
+2. Their contact details, family links, date of birth, gender and login email are removed.
+3. Their names and sacrament entries stay, restricted to office staff and priests, subject to legal advice.
 4. After a death, the account closes and the church records stay.
 
 **Child account (stage 2)**
@@ -210,6 +220,8 @@ These need an answer before the work that depends on them starts.
 - [ ] Decide whether priests can see exam results and class attendance.
 - [ ] Choose an email provider, at the same time as hosting.
 - [ ] Decide who may assign roles. For now, it takes a server command, with no API.
+- [ ] Decide who oversees the audit log. For now, reading it takes a server command, with no API.
+- [ ] Ask the lawyer about search terms in the audit log: staff may type a person's name, and because the log can't be changed, that name stays after the person is removed.
 - [ ] Send password-reset emails in the background before launch, so response time can't reveal which addresses have accounts.
 - [ ] Ask the security reviewer about the sign-in limit: someone can block an account's sign-in for up to an hour by repeatedly failing on purpose.
 
@@ -219,4 +231,3 @@ These need an answer before the work that depends on them starts.
 - The named publishers who post also maintain the schedule.
 - Confession-father links arrive in stage 2, with pastoral notes.
 - Guardian access arrives in stage 2, with children's accounts.
-- The audit log records views of sensitive data as well as changes.

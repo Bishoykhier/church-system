@@ -1,4 +1,5 @@
 import re
+from datetime import date
 from urllib.parse import unquote
 
 import pytest
@@ -6,6 +7,7 @@ from django.contrib.auth import get_user_model
 from rest_framework.test import APIClient
 
 from churches.models import Church
+from register.models import Person
 
 User = get_user_model()
 PASSWORD = "fake-Password-for-tests-1"
@@ -56,6 +58,38 @@ def code_from_email(mailoutbox):
         return re.search(r"\b\d{6}\b", mailoutbox[-1].body).group()
 
     return _code_from_email
+
+
+@pytest.fixture
+def other_church(db):
+    return Church.objects.create(name="FAKE Other Church", default_language="en")
+
+
+@pytest.fixture
+def as_user():
+    """A client acting as this user, skipping sign-in to keep the register tests quick."""
+
+    def _as_user(user):
+        client = APIClient()
+        client.force_authenticate(user=user)
+        return client
+
+    return _as_user
+
+
+@pytest.fixture
+def make_person(church):
+    def _make_person(name_en="FAKE Person", **fields):
+        fields.setdefault("church", church)
+        fields.setdefault("date_of_birth", date(1980, 1, 1))
+        return Person.objects.create(name_en=name_en, **fields)
+
+    return _make_person
+
+
+@pytest.fixture
+def office(make_user):
+    return make_user(email="office@example.test", role=User.Role.OFFICE)
 
 
 def link_param(body, name):

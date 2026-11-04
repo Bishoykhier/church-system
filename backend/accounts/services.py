@@ -13,6 +13,7 @@ from knox.models import get_token_model
 
 from accounts import emails
 from accounts.models import LoginChallenge
+from audit import services as audit
 
 security_log = logging.getLogger("church.security")
 
@@ -61,6 +62,7 @@ def verify_challenge(challenge_id, code):
             challenge.attempts += 1
             challenge.save(update_fields=["attempts", "updated_at"])
             security_log.warning("login.code_wrong user=%s", challenge.user_id)
+            audit.record(challenge.user, "login.code_wrong", challenge.user)
             return None
         user, client = challenge.user, challenge.client
         challenge.delete()
@@ -85,6 +87,7 @@ def complete_login(request, user, client):
         user_logged_in.send(sender=user.__class__, request=request._request, user=user)
         extra = {"token": token, "expiry": instance.expiry}
     security_log.info("login.success user=%s client=%s", user.pk, client)
+    audit.record(user, "login.success", user, detail={"client": client})
     return extra
 
 
