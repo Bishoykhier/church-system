@@ -1,0 +1,216 @@
+# Orthodox Church System: Project Spec
+
+As of 2026-11-05. For product requirements, see [PRD.md](PRD.md).
+
+## Summary and goals
+
+This system gives an Orthodox church one reliable register of its people and families, and gives members a reason to open it every week. It starts with one church in Egypt and is designed to serve many separate Orthodox churches later.
+
+**Stage 1 succeeds when**, within 3 months of launch:
+
+- 70% of the pilot church's 2,000+ families are registered and approved, about 1,400 families.
+- The office uses the system as its main register.
+- There are no open serious security findings.
+
+**Who it serves:** clergy, office staff, servants and members, in Arabic and English.
+
+**What it never does:** store anything said in confession, record who attends Divine Liturgy, publish a member directory, or rank students publicly.
+
+## Stages
+
+The system ships in three stages, and the most sensitive data arrives only after an independent review and legal advice. Each stage waits behind a gate that must be passed first.
+
+| Gate to pass first | Stage | Who | What ships |
+| --- | --- | --- | --- |
+| **Before any real data:** legal advice, independent security review, and one successful backup restore | **Stage 1: your church, adults only** | Clergy, office staff, servants and adult members, with a whole-church announcement | Member register, sacrament records, posts with push notifications, schedule, Bible |
+| **Before adding children:** 70% of families confirmed in 3 months, guardian consent cleared, security review repeated | **Stage 2: children, pastoral data and classes** | Your church, with guardians, students and teaching servants added | Accounts for children, pastoral notes, classes, curriculum by year, online exams, class attendance |
+| **Before other churches:** the pilot has proven itself, and automated tests prove no church can see another church | **Stage 3: other churches** | Many separate Orthodox churches on one system | Strict data separation between churches, plus onboarding for each new church |
+
+Stage 1 launches to the whole church at once, with no rehearsal, so its gate is the last check before real use.
+
+## Technical decisions
+
+The system is two front ends sharing one custom Django API and one PostgreSQL database. The developer maintains the backend alone, so its sign-in, access rules, backups and patches are the main ongoing responsibility.
+
+| Area | Decision | What it means in practice |
+| --- | --- | --- |
+| Website | Next.js | Used by staff, servants and members |
+| Mobile app | Expo, for Android and iOS | Requires Apple and Google developer accounts and store reviews |
+| Backend | Django API | Every access rule is enforced here, never only in the screens |
+| Office tools | Django admin panel | Internal tasks only, with restricted accounts |
+| Database | PostgreSQL | Every church-owned record carries a church ID from day one |
+| Hosting | Managed cloud in a nearby region such as the EU | Encrypted storage and automatic backups; needs legal clearance first |
+| Sign-in | Email and password, plus a code sent by email for staff, priests and servants | Members use a password only; under-18s without email use a guardian-issued username |
+| Languages | Arabic and English | Full right-to-left layout; names stored in both scripts |
+| Notifications | Push on the app, feed on the website | Used for posts in stage 1 |
+
+## Data model
+
+A person record and a login are separate things, so someone can exist in the register before they have an account. Each record below belongs to one church, apart from the shared Bible text.
+
+| Record | Main contents | Stage |
+| --- | --- | --- |
+| Church | Name, default language, settings | 1 |
+| Person | Names in Arabic and English, date of birth, gender, phone, email, address | 1 |
+| Family | Links between family members; adults only in stage 1 | 1 |
+| User account | Login, role, status (pending, active, suspended, closed), link to one person | 1 |
+| Consent record | Person, date, wording version | 1 |
+| Join request | Applicant details, named priest or servant, who vouched, who approved, dates | 1 |
+| Sacrament record | Baptism, chrismation or marriage, with date and place | 1 |
+| Change request | Proposed change to a church record, with reviewer and outcome | 1 |
+| Audit log | Who changed or viewed sensitive data, and when | 1 |
+| Post | Title, body, publisher, publish time | 1 |
+| Schedule item | Divine Liturgy, class or event, with time and place | 1 |
+| Bible text and bookmarks | Shared text and each person's own bookmarks | 1 |
+| Guardian link | Guardian, child, consent date and wording version | 2 |
+| Confession-father link | Member and priest | 2 |
+| Pastoral note | Author, member, note, follow-up status | 2 |
+| Class | Year, name, teaching servants, students; children or adults | 2 |
+| Curriculum item | Class year, lesson content, order | 2 |
+| Exam, question and result | Time limit, multiple-choice and true/false questions, score | 2 |
+| Class attendance | Class session, student, present or absent, marked by | 2 |
+
+There is deliberately no record of Divine Liturgy attendance.
+
+## Roles and permissions
+
+Each person sees the least the role needs, and every rule is enforced by the backend. Members see only themselves and their own family.
+
+| Data | Member | Guardian | Servant | Office staff | Priest |
+| --- | --- | --- | --- | --- | --- |
+| Own and family record | View, edit contact details | View and edit their child's record | Not by default | View and edit | View and edit |
+| Sacrament records | View own, request changes | View child's, request changes | No access | Approve changes | Approve changes |
+| Join requests | Own only | Own only | Vouch when named | Approve | Vouch when named |
+| Confession-father link (stage 2) | Own only | To be decided | Contact name only | No access | Own penitents only |
+| Pastoral notes (stage 2) | No access | No access | Own notes, plus follow-up status | No access | Own notes, plus those on assigned members |
+| Exam results (stage 2) | Own only | Child's, if under 18 | Own class only | No access | To be decided |
+| Class attendance (stage 2) | Own only | Child's | Mark for own class | No access | To be decided |
+| Posts and schedule | Read | Read | Read | Publish, if named | Publish, if named |
+
+**Pending accounts** can see only their own request form until approved.
+
+**Other churches:** no user can ever see another church's data. Automated tests must prove this before stage 3.
+
+## Key flows
+
+Joining is the main security check in stage 1, because the office cannot know 2,000+ families by sight. The approval record logs who vouched and who approved. Everyone accepts the lawyer-approved consent wording before getting access, on the request form or at first sign-in after an invitation, and the date and wording version are recorded.
+
+```mermaid
+flowchart LR
+    A["Request through church link<br/>Accepts consent on the form"] --> B["Account pending<br/>Sees only own form"]
+    B --> C{Priest or servant vouches?}
+    C -- yes --> D{Office approves?}
+    C -- no --> E[Declined, no access]
+    D -- no --> E
+    D -- yes --> F["Account active<br/>Access set by role"]
+    G["Staff invitation<br/>Accepts consent at first sign-in"] -- "staff already know this person, so no vouching step" --> F
+```
+
+**Member edits (stage 1)**
+
+1. A member changes their phone or address, and it updates instantly and is logged.
+2. A member changes their email, which is also their login. It takes effect only after they re-enter their password and click a confirmation link sent to the new address. The old address gets a notice, and the change is logged.
+3. A member requests a change to a church record, such as a baptism date.
+4. Office staff or a priest approves or declines it, and only then does the record change.
+
+**Publishing a post (stage 1)**
+
+1. A named publisher writes and publishes a post to the whole church.
+2. It appears in the feed, and the app sends a push notification.
+3. The post and its publisher are logged.
+
+**Leaving or removal (stage 1)**
+
+1. A person leaves the church or asks to be removed, and the account is closed.
+2. Their contact details and family links are removed.
+3. Their sacrament entries stay, restricted to office staff and priests, subject to legal advice.
+4. After a death, the account closes and the church records stay.
+
+**Child account (stage 2)**
+
+1. A guardian is linked to the child, and staff confirm the link.
+2. The guardian gives recorded consent and activates the account.
+3. A child without email gets a guardian-issued username, and resets go to the guardian's email.
+4. The guardian keeps access until the child turns 18.
+
+## Feature requirements
+
+**Posts (stage 1).** Only named publishers can post, to the whole church. Each post appears in the feed, sends a push notification on the app, and is logged.
+
+**Schedule (stage 1).** Divine Liturgy, class and event times, maintained by the named publishers. In stage 1, class times are plain schedule entries, with no link to class records or students until stage 2.
+
+**Bible (stage 1).** Arabic Van Dyck and a public-domain English translation such as the KJV. Offline reading is expected but can slip, and search and bookmarks are the first to be cut. Your priest approves the final text, and the deuterocanonical books need their own source.
+
+**Curriculum (stage 2).** Lessons organized by class and year, for children and adults. A named church member owns writing and entering the content.
+
+**Online exams (stage 2).**
+
+- Multiple-choice and true/false questions, marked automatically.
+- A time limit, but no webcam or cheating surveillance.
+- Results visible only to the student, their guardian if under 18, and the class's servants.
+- No public rankings.
+
+**Class attendance (stage 2).** Servants mark attendance for their own classes. Divine Liturgy attendance is never recorded.
+
+## Launch conditions and risks
+
+No real member data goes in until all three stage 1 conditions below are met.
+
+**Before stage 1:**
+
+- [ ] An Egyptian lawyer confirms the consent wording, the handling of religious data, keeping sacrament entries after someone leaves, and whether data can be stored outside Egypt.
+- [ ] An independent reviewer checks the custom backend, including sign-in and access rules, and no serious findings remain open.
+- [ ] A backup has been restored successfully at least once.
+
+**Before stage 2:**
+
+- [ ] The lawyer confirms guardian consent wording and the handling of children's data.
+- [ ] The security review is repeated for children's accounts, pastoral notes, exam results and attendance.
+
+The legal points in this spec are an unverified working understanding of Egypt's Personal Data Protection Law (No. 151 of 2020), not legal advice.
+
+| Risk | Why it matters | Response |
+| --- | --- | --- |
+| Data leak | Could expose Christian families and children in Egypt | No directory, least-access roles, independent review |
+| Solo custom backend | A first-time developer owns all security work and patches | Budget for the review; revisit the custom backend first if stuck |
+| Email-based two-step codes | A hacked email account can receive both the password reset and the code, exposing a staff account | The security reviewer assesses it before launch |
+| Approval workload | About 110 families a week, likely 250+ individual approvals if families average two adults | Use the vouching log to spot backlogs; add servant approval if needed |
+| No rehearsal | The first real test involves the whole church | Keep a switch to pause new registrations on announcement day |
+| Elderly members and email | Many may struggle with sign-up, which threatens the 70% target | Design an office-assisted registration path |
+| Scope for one person | Web, mobile and backend, in two programming languages | Cut Bible search and bookmarks first if time runs short |
+
+## Build order
+
+Build the backend and its permission tests first, because every screen depends on them and they carry most of the risk. Use only made-up test data until the stage 1 conditions are met.
+
+1. **Foundations:** Django, PostgreSQL, a church ID on church-owned records, Arabic and English support, automated backups.
+2. **Accounts and roles:** sign-in, password reset, email codes for staff, priests and servants, roles, and automated tests for every rule in the permissions table.
+3. **Register:** person, family and sacrament records, change requests and the audit log.
+4. **Joining and leaving:** consent records, invitations, join requests, vouching, office approval, closing accounts and a switch to pause registrations.
+5. **Website:** Next.js screens for staff and members, with full right-to-left layout.
+6. **Stage 1 content:** posts, schedule and Bible.
+7. **Mobile app:** Expo screens for members, and push notifications.
+8. **Launch checks:** legal advice, independent review and a backup restore, then the whole-church announcement.
+9. **Stage 2:** guardian consent and children's accounts, pastoral data, classes, curriculum, exams and class attendance, followed by the repeat review before release.
+
+## Open items and assumptions
+
+These need an answer before the work that depends on them starts.
+
+**Decisions and tasks:**
+
+- [ ] Find an Egyptian lawyer and an independent security reviewer, and set a budget for both.
+- [ ] Name the person who writes and enters the curriculum and exam questions.
+- [ ] Design the office-assisted registration path for members who struggle with email.
+- [ ] Confirm Bible licences and find a source for the deuterocanonical books.
+- [ ] Check whether existing curriculum materials need a publisher's permission.
+- [ ] Decide whether a guardian can see a child's confession-father link.
+- [ ] Decide whether priests can see exam results and class attendance.
+
+**Assumptions to confirm:**
+
+- Pending accounts cannot see posts, the schedule or the Bible, so visitors cannot look up Divine Liturgy times.
+- The named publishers who post also maintain the schedule.
+- Confession-father links arrive in stage 2, with pastoral notes.
+- Guardian access arrives in stage 2, with children's accounts.
+- The audit log records views of sensitive data as well as changes.

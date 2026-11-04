@@ -1,0 +1,75 @@
+# Orthodox Church System
+
+The plan lives in [SPEC.md](SPEC.md) and [PRD.md](PRD.md). So far, only the backend foundations exist.
+
+**Use made-up data only.** No real member data goes in until the launch conditions in `SPEC.md` are met.
+
+## What you need
+
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/), running
+- [uv](https://docs.astral.sh/uv/), which installs the right Python version for you
+- GNU gettext, only if you change translations
+
+## First-time setup
+
+Copy `.env.example` to `.env` in this folder, and replace the placeholder values. Keep `DJANGO_DEBUG=true` on your own computer. Then run these from this folder:
+
+```bash
+docker compose up -d
+```
+
+```bash
+cd backend
+```
+
+```bash
+uv run python manage.py migrate
+```
+
+```bash
+uv run python manage.py seed_test_data
+```
+
+## Everyday commands
+
+Run these from the `backend` folder, with the database started.
+
+Start the server, then open <http://127.0.0.1:8000/api/health/>:
+
+```bash
+uv run python manage.py runserver
+```
+
+Run the tests:
+
+```bash
+uv run pytest
+```
+
+Check code style:
+
+```bash
+uv run ruff check .
+```
+
+After changing translations in `locale/`, rebuild them:
+
+```bash
+uv run python manage.py compilemessages --ignore=.venv
+```
+
+## Backups
+
+Run these from this folder in PowerShell. Backups go into `backups/`, which Git ignores because they hold member data.
+
+```bash
+.\scripts\backup.ps1
+```
+
+Restore into a separate throwaway database called `church_restore_test`. The main database is not touched. Replace the file name with your backup's name:
+
+```bash
+.\scripts\restore.ps1 backups\church-YYYYMMDD-HHMMSS.dump
+```
+
+These scripts cover your local database only. Production backups depend on hosting, which is waiting on legal clearance, so they don't meet the stage 1 launch condition.
