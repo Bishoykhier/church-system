@@ -1,6 +1,6 @@
 # Orthodox Church System
 
-The plan lives in [SPEC.md](SPEC.md) and [PRD.md](PRD.md). So far, there's a backend with accounts, roles, the register and joining, and a website for all of them.
+The plan lives in [SPEC.md](SPEC.md) and [PRD.md](PRD.md). So far, there's a backend with accounts, roles, the register, joining, posts, the schedule and the Bible, and a website for all of them.
 
 **Use made-up data only.** No real member data goes in until the launch conditions in `SPEC.md` are met.
 
@@ -31,7 +31,7 @@ uv run python manage.py migrate
 uv run python manage.py seed_test_data
 ```
 
-This creates fake churches, one fake user for each role, and fake register records. It prints each new user's random password once, so copy any you need.
+This creates fake churches, one fake user for each role, fake register records, a fake post and a fake weekly Divine Liturgy. It also loads both Bible translations with a fake approval, for testing only. It prints each new user's random password once, so copy any you need.
 
 ## Everyday commands
 
@@ -93,6 +93,24 @@ Then load the lawyer-approved consent wording, from one Arabic and one English t
 uv run python manage.py set_consent_wording "Church name" arabic.txt english.txt
 ```
 
+## The Bible
+
+The text is in `backend/bible/data/`, with its licence notes. Load it from the `backend` folder:
+
+```bash
+uv run python manage.py import_bible arb-vd
+```
+
+```bash
+uv run python manage.py import_bible eng-kjv
+```
+
+Members of a church see a translation only after its priest approves it. Don't approve one until the priest has really done so. Add `--exclude` to leave out books the priest doesn't approve:
+
+```bash
+uv run python manage.py approve_bible "Church name" arb-vd --approved-by "Priest's name"
+```
+
 ## The website
 
 The first time, install its packages from the `web` folder:
@@ -125,13 +143,13 @@ Emails aren't really sent during development. They're printed in the server's lo
 
 ## Backups
 
-Run these from this folder in PowerShell. Backups go into `backups/`, which Git ignores because they hold member data.
+Run these from this folder in PowerShell. Backups go into `backups/`, which Git ignores because they hold member data. Any post photos are saved beside the database as a `.photos.zip` file.
 
 ```bash
 .\scripts\backup.ps1
 ```
 
-Restore into a separate throwaway database called `church_restore_test`. The main database is not touched. Replace the file name with your backup's name:
+Restore into a separate throwaway database called `church_restore_test`, with photos going to `backups/restored-photos`. The main database and live photos are not touched. Replace the file name with your backup's name:
 
 ```bash
 .\scripts\restore.ps1 backups\church-YYYYMMDD-HHMMSS.dump

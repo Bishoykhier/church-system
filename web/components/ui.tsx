@@ -181,12 +181,22 @@ export function SelectField({ name, label, options, ...select }: SelectProps) {
   );
 }
 
-export function Checkbox({ name, label, required }: { name: string; label: string; required?: boolean }) {
+export function Checkbox({
+  name,
+  label,
+  required,
+  defaultChecked,
+}: {
+  name: string;
+  label: string;
+  required?: boolean;
+  defaultChecked?: boolean;
+}) {
   const errors = useContext(FormErrors)[name];
   return (
     <div>
       <label className={styles.checkbox}>
-        <input type="checkbox" name={name} required={required} />
+        <input type="checkbox" name={name} required={required} defaultChecked={defaultChecked} />
         <span>{label}</span>
       </label>
       {errors ? <p className={styles.fieldError}>{errors.join(" ")}</p> : null}

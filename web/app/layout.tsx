@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Readex_Pro, Reem_Kufi } from "next/font/google";
+import { Noto_Naskh_Arabic, Readex_Pro, Reem_Kufi } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import "./globals.css";
@@ -15,6 +15,12 @@ const text = Readex_Pro({
   subsets: ["arabic", "latin"],
 });
 
+// Only for scripture, where Naskh carries Arabic's vowel marks far better than a screen font.
+const scripture = Noto_Naskh_Arabic({
+  variable: "--font-scripture",
+  subsets: ["arabic"],
+});
+
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("app");
   return { title: t("name"), robots: { index: false, follow: false } };
@@ -26,7 +32,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html
       lang={locale}
       dir={locale === "ar" ? "rtl" : "ltr"}
-      className={`${display.variable} ${text.variable}`}
+      className={`${display.variable} ${text.variable} ${scripture.variable}`}
     >
       <body>
         <NextIntlClientProvider>{children}</NextIntlClientProvider>

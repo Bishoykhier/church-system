@@ -162,11 +162,20 @@ flowchart LR
 
 ## Feature requirements
 
-**Posts (stage 1).** Only named publishers can post, to the whole church. Each post appears in the feed, sends a push notification on the app, and is logged.
+**Posts (stage 1).** Only named publishers can post, to the whole church. Each post appears in the feed, sends a push notification on the app, and is logged. Arabic is required and English is optional, and readers fall back to the other language.
 
-**Schedule (stage 1).** Divine Liturgy, class and event times, maintained by the named publishers. In stage 1, class times are plain schedule entries, with no link to class records or students until stage 2.
+- A post can have one photo, with a written description for people who can't see it.
+- The publisher must confirm that everyone identifiable has agreed and that no children are shown. The system can't check this, so it's a recorded promise, and it's on the lawyer's list.
+- Photos are checked, rebuilt without hidden data such as GPS location, and stored outside any public folder. Only signed-in members of that church can fetch them.
+- Withdrawing a post hides it from everyone and permanently deletes its photo.
 
-**Bible (stage 1).** Arabic Van Dyck and a public-domain English translation such as the KJV. Offline reading is expected but can slip, and search and bookmarks are the first to be cut. Your priest approves the final text, and the deuterocanonical books need their own source.
+**Schedule (stage 1).** Divine Liturgy, class and event times, maintained by the named publishers. In stage 1, class times are plain schedule entries, with no link to class records or students until stage 2. Entries are one-off or weekly, a single date can be cancelled, and members see the next 60 days. Feasts are entered by hand, with no calculated Coptic calendar. The schedule is for members only, so visitors can't see it.
+
+**Bible (stage 1).** Arabic Van Dyck and a public-domain English translation such as the KJV. Offline reading is expected but can slip, and search and bookmarks are the first to be cut.
+
+- Each church sees a translation only after its priest approves it, and that approval is recorded with `approve_bible`. Book order and the canon follow what the priest approves.
+- The deuterocanonical books need their own source. The Arabic text has none yet, and the importer accepts another text later with no code changes.
+- What someone reads, searches or bookmarks is never put in the audit log, because that would be a record of their religious practice. The reading position stays on their device.
 
 **Curriculum (stage 2).** Lessons organized by class and year, for children and adults. A named church member owns writing and entering the content.
 
@@ -243,7 +252,10 @@ These need an answer before the work that depends on them starts.
 - [ ] Get the real consent wording from the lawyer, and load it with `set_consent_wording`.
 - [ ] Decide what happens when the consent wording changes. For now, earlier consent stays valid.
 - [ ] Run `expire_join_requests` on a schedule once hosting exists. Until then, expired requests can't be acted on, but their details stay until it runs.
-- [ ] Confirm Bible licences and find a source for the deuterocanonical books.
+- [ ] Ask the lawyer to confirm the Bible licences (Arabic Van Dyck and KJV, both listed as public domain on eBible.org, the KJV outside the UK only).
+- [ ] Ask the lawyer whether the publisher's photo promise is enough consent for photos of identifiable people.
+- [ ] Have a priest approve the Bible text and book order, and name an Arabic deuterocanon edition with written permission. Until then, requirement B2 stays open.
+- [ ] Decide where photos are stored and backed up once hosted.
 - [ ] Check whether existing curriculum materials need a publisher's permission.
 - [ ] Decide whether a guardian can see a child's confession-father link.
 - [ ] Decide whether priests can see exam results and class attendance.
@@ -258,7 +270,6 @@ These need an answer before the work that depends on them starts.
 
 **Assumptions to confirm:**
 
-- People who aren't approved cannot see posts, the schedule or the Bible, so visitors cannot look up Divine Liturgy times.
 - The named publishers who post also maintain the schedule.
 - Confession-father links arrive in stage 2, with pastoral notes.
 - Guardian access arrives in stage 2, with children's accounts.

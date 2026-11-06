@@ -1,4 +1,5 @@
-# Restores a backup into a separate throwaway database. The main database is never touched.
+# Restores a backup into a separate throwaway database, and any photos into a separate folder.
+# The main database and the live photos are never touched.
 param(
     [Parameter(Mandatory = $true)]
     [string]$BackupFile
@@ -17,6 +18,14 @@ try {
     docker compose exec -T db rm /tmp/restore.dump
 
     Write-Output "Restored into the throwaway database church_restore_test."
+
+    $photoBackup = $BackupPath -replace '\.dump$', '.photos.zip'
+    if (Test-Path $photoBackup) {
+        $restored = "backups\restored-photos"
+        if (Test-Path $restored) { Remove-Item -Recurse -Force $restored }
+        Expand-Archive -LiteralPath $photoBackup -DestinationPath $restored -ErrorAction Stop
+        Write-Output "Restored photos into $restored."
+    }
 }
 finally {
     Pop-Location

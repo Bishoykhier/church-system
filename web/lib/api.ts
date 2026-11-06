@@ -32,7 +32,9 @@ async function send<T>(method: string, path: string, body?: unknown, options: Op
     Accept: "application/json",
     "Accept-Language": document.documentElement.lang,
   };
-  if (body !== undefined) headers["Content-Type"] = "application/json";
+  const isUpload = body instanceof FormData;
+  // The browser sets the content type of an upload itself, including its boundary.
+  if (body !== undefined && !isUpload) headers["Content-Type"] = "application/json";
   if (options.joinToken) headers["X-Join-Token"] = options.joinToken;
   if (method !== "GET") {
     if (!cookie("csrftoken")) await fetch("/api/auth/csrf/", { credentials: "same-origin" });
@@ -45,7 +47,7 @@ async function send<T>(method: string, path: string, body?: unknown, options: Op
       method,
       headers,
       credentials: "same-origin",
-      body: body === undefined ? undefined : JSON.stringify(body),
+      body: body === undefined ? undefined : isUpload ? body : JSON.stringify(body),
     });
   } catch {
     throw new ApiError(0, null, {});
@@ -61,4 +63,5 @@ export const api = {
   post: <T>(path: string, body?: unknown, options?: Options) =>
     send<T>("POST", path, body ?? {}, options),
   patch: <T>(path: string, body: unknown) => send<T>("PATCH", path, body),
+  delete: (path: string) => send<null>("DELETE", path),
 };

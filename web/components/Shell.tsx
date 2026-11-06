@@ -14,6 +14,9 @@ import styles from "./Shell.module.css";
 
 export const MEMBER_LINKS = [
   ["/", "home"],
+  ["/posts", "posts"],
+  ["/schedule", "schedule"],
+  ["/bible", "bible"],
   ["/record", "record"],
   ["/family", "family"],
   ["/sacraments", "sacraments"],
@@ -57,7 +60,9 @@ function BottomBar({ path }: { path: string }) {
   const t = useTranslations("nav");
   const links = [
     ["/", t("home")],
-    ["/record", t("record")],
+    ["/posts", t("posts")],
+    ["/schedule", t("schedule")],
+    ["/bible", t("bibleShort")],
     ["/more", t("more")],
   ];
   return (

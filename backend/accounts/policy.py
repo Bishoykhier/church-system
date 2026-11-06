@@ -33,6 +33,7 @@ class Action(StrEnum):
     SCHEDULE_READ = "schedule.read"
     POST_PUBLISH = "post.publish"
     SCHEDULE_EDIT = "schedule.edit"
+    BIBLE_READ = "bible.read"
 
 
 @dataclass(frozen=True)
@@ -60,6 +61,7 @@ RULES = {
     Action.SCHEDULE_READ: Rule(EVERYONE),
     Action.POST_PUBLISH: Rule(OFFICE_AND_PRIEST, needs_publisher=True),
     Action.SCHEDULE_EDIT: Rule(OFFICE_AND_PRIEST, needs_publisher=True),
+    Action.BIBLE_READ: Rule(EVERYONE),
 }
 
 

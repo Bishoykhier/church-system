@@ -133,6 +133,9 @@ Priority key: **Must** is required for launch, **Should** is expected but can sl
 
 - An account that is not a named publisher cannot publish, including through the API directly.
 - A published post appears in the feed on both the app and the website.
+- A photo can't be published without its description and the publisher's consent confirmation, and its hidden data, such as GPS location, is removed.
+- A withdrawn post disappears for everyone, and its photo is permanently deleted.
+- Only signed-in members of that church can fetch a post's photo.
 
 ### Schedule
 
@@ -140,6 +143,11 @@ Priority key: **Must** is required for launch, **Should** is expected but can sl
 | --- | --- | --- |
 | S1 | Show Divine Liturgy, class and event times and places; class times are plain schedule entries, with no link to class records or students until stage 2 | Must |
 | S2 | Named publishers can add, change and remove schedule items | Must |
+
+**Acceptance criteria**
+
+- Weekly entries fall on the right dates, and cancelling one date leaves the others.
+- People who aren't approved members can't see the schedule.
 
 ### Bible
 
@@ -151,6 +159,12 @@ Priority key: **Must** is required for launch, **Should** is expected but can sl
 | B4 | Read the Bible offline on the app | Should |
 | B5 | Search the Bible | Could |
 | B6 | Save personal bookmarks | Could |
+
+**Acceptance criteria**
+
+- A translation stays invisible to a church's members until that church's priest approves it.
+- Reading, searching and bookmarking create no audit entries.
+- B2 stays open until a priest names an Arabic deuterocanon edition and written permission is obtained.
 
 ### Platform and language
 
@@ -219,7 +233,7 @@ The legal points in this document are an unverified working understanding of Egy
 
 - An Egyptian lawyer and an independent security reviewer, with a budget for both.
 - Apple and Google developer accounts for the mobile apps.
-- Your priest, to approve the Bible text.
+- Your priest, to approve the Bible text and book order, and to name an Arabic deuterocanon edition.
 - Office staff, priests and servants with time for vouching and approvals, likely 250+ individual approvals a week if families average two adults.
 - A named person to write and enter curriculum and exam questions before stage 2.
 
@@ -237,7 +251,7 @@ The legal points in this document are an unverified working understanding of Egy
 
 ## Open questions
 
-- Should visitors be able to see Divine Liturgy times without an account? The current assumption is no.
+- Is the publisher's promise enough consent for photos of identifiable people?
 - Can a guardian see a child's confession-father link?
 - Can priests see exam results and class attendance?
 - Who writes and enters the curriculum, and do existing materials need a publisher's permission?

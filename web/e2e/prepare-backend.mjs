@@ -21,6 +21,7 @@ const env = {
   DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1",
   DJANGO_EMAIL_BACKEND: "django.core.mail.backends.filebased.EmailBackend",
   DJANGO_EMAIL_FILE_PATH: emails,
+  DJANGO_PRIVATE_MEDIA_ROOT: join(output, "media"),
   DJANGO_FRONTEND_URL: "http://localhost:3010",
   PYTHONUTF8: "1",
   UV_LINK_MODE: "copy",

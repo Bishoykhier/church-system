@@ -8,7 +8,20 @@ const PHONE = { width: 375, height: 812 };
 const DESKTOP = { width: 1280, height: 800 };
 
 const PUBLIC = ["/sign-in", "/forgot-password", "/reset-password", "/confirm-email", "/join/confirm", "/join/invitation"];
-const MEMBER = ["/", "/record", "/family", "/sacraments", "/settings", "/more"];
+const MEMBER = [
+  "/",
+  "/record",
+  "/family",
+  "/sacraments",
+  "/settings",
+  "/more",
+  "/posts",
+  "/schedule",
+  "/bible",
+  "/bible/arb-vd/PSA",
+  "/bible/arb-vd/PSA/23",
+  "/bible/eng-kjv/JHN/1",
+];
 const SERVANT = ["/vouching"];
 const OFFICE = [
   "/register",
@@ -19,6 +32,8 @@ const OFFICE = [
   "/assisted",
   "/invitations",
   "/registrations",
+  "/posts/new",
+  "/schedule/new",
 ];
 
 async function open(browser: Browser, locale: "ar" | "en", size: typeof PHONE, role?: RoleName) {

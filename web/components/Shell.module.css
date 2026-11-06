@@ -72,7 +72,10 @@
   align-items: center;
   justify-content: center;
   min-height: 3.75rem;
+  padding-inline: var(--space-1);
   color: var(--ink);
+  font-size: 0.85rem;
+  text-align: center;
   text-decoration: none;
 }
 

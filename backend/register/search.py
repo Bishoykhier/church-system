@@ -1,7 +1,8 @@
 import re
 import unicodedata
 
-_ARABIC_MARKS = re.compile("[ً-ْـ]")
+# Vowel marks, the elongation stroke, and the small letters written above or below Arabic words.
+_ARABIC_MARKS = re.compile("[ً-ٕـٰ]")
 _ARABIC_VARIANTS = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ة": "ه", "ى": "ي"})
 
 

@@ -45,6 +45,19 @@ for (const role of ["member", "servant", "office", "priest"] as const) {
   });
 }
 
+test("only named publishers are offered and allowed to publish", async ({ browser }) => {
+  for (const role of ["member", "servant"] as const) {
+    const page = await as(browser, role);
+    await page.goto("/posts");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.getByRole("link", { name: ar.posts.new })).toHaveCount(0);
+    for (const path of ["/posts/new", "/schedule/new"]) {
+      await page.goto(path);
+      await expect(page.getByText(ar.errors.refused), path).toBeVisible();
+    }
+  }
+});
+
 test("a priest can pause but never sees the church link", async ({ browser }) => {
   const page = await as(browser, "priest");
   await page.goto("/registrations");

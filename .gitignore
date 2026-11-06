@@ -4,6 +4,9 @@
 # Database backups hold member data
 backups/
 
+# Photos uploaded to posts
+backend/private_media/
+
 # Python
 .venv/
 __pycache__/

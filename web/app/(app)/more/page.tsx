@@ -14,6 +14,7 @@ export default function Page() {
     <Screen title={more("title")}>
       <Section>
         <Rows>
+          <LinkRow href="/record" title={t("record")} />
           <LinkRow href="/family" title={t("family")} />
           <LinkRow href="/sacraments" title={t("sacraments")} />
           {STAFF_LINKS.filter(([, screen]) => canSee(me, screen)).map(([href, screen]) => (

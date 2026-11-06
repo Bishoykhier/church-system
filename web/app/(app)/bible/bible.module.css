@@ -1,0 +1,97 @@
+.scripture {
+  font-size: 1.15rem;
+  line-height: 1.9;
+}
+
+.scripture[lang="ar"] {
+  font-family: var(--font-scripture), "Noto Naskh Arabic", serif;
+  font-size: 1.35rem;
+  font-weight: 400;
+  line-height: 2.3;
+}
+
+.verse {
+  margin-block-end: var(--space-2);
+}
+
+.title {
+  color: var(--ink-quiet);
+  font-size: 0.95em;
+  text-align: center;
+}
+
+.number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  margin-inline-end: var(--space-1);
+  padding: 0 var(--space-1);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--lapis);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 450;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.number:hover {
+  border-color: var(--limewash-deep);
+}
+
+.number[aria-pressed="true"] {
+  border-color: var(--gold-leaf);
+  background: var(--white);
+}
+
+.nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.nav > a {
+  min-width: 0;
+  padding-inline: var(--space-1);
+  text-align: center;
+}
+
+.chapters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(3.25rem, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chapters a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  border: 1px solid var(--lapis);
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+
+.chapters a:hover {
+  background: var(--limewash-deep);
+}
+
+.hit {
+  display: block;
+}
+
+.bookmark {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-1);
+}

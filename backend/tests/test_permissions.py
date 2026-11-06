@@ -38,6 +38,7 @@ EXPECTED = {
     Action.SCHEDULE_READ: ALL_ROLES,
     Action.POST_PUBLISH: {O, P},
     Action.SCHEDULE_EDIT: {O, P},
+    Action.BIBLE_READ: ALL_ROLES,
 }
 PUBLISHER_ONLY = {Action.POST_PUBLISH, Action.SCHEDULE_EDIT}
 

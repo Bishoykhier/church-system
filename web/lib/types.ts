@@ -125,3 +125,64 @@ export type JoinDetail = JoinRow & {
 };
 
 export type Invitation = Named & { church: string; email: string; consent: Consent | null };
+
+export type Post = {
+  id: string;
+  title_ar: string;
+  body_ar: string;
+  title_en: string;
+  body_en: string;
+  has_photo: boolean;
+  photo_description: string;
+  created_at: string;
+};
+
+export type Occurrence = {
+  item: string;
+  date: string;
+  kind: string;
+  title_ar: string;
+  title_en: string;
+  start_time: string;
+  end_time: string | null;
+  place: string;
+  repeats_weekly: boolean;
+};
+
+export type ScheduleEntry = {
+  id: string;
+  kind: string;
+  title_ar: string;
+  title_en: string;
+  date: string;
+  start_time: string;
+  end_time: string | null;
+  place: string;
+  repeats_weekly: boolean;
+  last_date: string | null;
+};
+
+export type Translation = { code: string; name_ar: string; name_en: string; language: string };
+
+export type BibleBook = {
+  code: string;
+  name: string;
+  chapters: number;
+  is_deuterocanonical: boolean;
+};
+
+export type Place = { book: string; chapter: number };
+
+export type Chapter = Place & {
+  translation: string;
+  language: string;
+  name: string;
+  chapters: number;
+  verses: { number: number; text: string }[];
+  previous: Place | null;
+  next: Place | null;
+};
+
+export type SearchHit = Place & { name: string; number: number; text: string };
+
+export type Bookmark = Place & { id: string; translation: string; name: string; number: number };

@@ -4,7 +4,13 @@ import pytest
 from django.contrib.auth import get_user_model
 from django.core.management import CommandError, call_command
 
+from churches.management.commands.seed_test_data import Command
 from churches.models import Church
+
+
+@pytest.fixture(autouse=True)
+def skip_loading_the_whole_bible(monkeypatch):
+    monkeypatch.setattr(Command, "_bible", lambda self, church: None)
 
 
 @pytest.mark.django_db

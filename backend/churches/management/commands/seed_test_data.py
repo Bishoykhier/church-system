@@ -1,11 +1,15 @@
 import secrets
-from datetime import date
+from datetime import date, time, timedelta
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
+from django.core.management import call_command
 from django.core.management.base import BaseCommand, CommandError
+from django.utils import timezone
 
+from bible.models import Translation
 from churches.models import Church
+from content.models import Post, ScheduleItem
 from joining.models import ConsentRecord, ConsentWording, JoinSettings
 from register.models import Family, Person, SacramentRecord
 
@@ -17,6 +21,11 @@ FAKE_USERS = [
     ("fake.priest@example.test", "priest", True, "أنطون تجريبي", "FAKE Anton", date(1965, 1, 7)),
 ]
 FAKE_FAMILY = "FAKE Family"
+
+
+def _next_sunday():
+    today = timezone.localdate()
+    return today + timedelta(days=(6 - today.weekday()) % 7)
 
 
 class Command(BaseCommand):
@@ -61,6 +70,46 @@ class Command(BaseCommand):
                 },
             )
         self._family_and_sacraments(church, people)
+        self._schedule_and_posts(church, people)
+        self._bible(church)
+
+    def _schedule_and_posts(self, church, people):
+        ScheduleItem.objects.get_or_create(
+            church=church,
+            title_en="FAKE Sunday Liturgy",
+            defaults={
+                "kind": ScheduleItem.Kind.LITURGY,
+                "title_ar": "قداس الأحد التجريبي",
+                "date": _next_sunday(),
+                "start_time": time(8, 0),
+                "end_time": time(10, 30),
+                "place": "FAKE church",
+                "repeats_weekly": True,
+            },
+        )
+        Post.objects.get_or_create(
+            church=church,
+            title_en="FAKE welcome post",
+            defaults={
+                "title_ar": "خبر تجريبي للترحيب",
+                "body_ar": "هذا خبر تجريبي لاختبار الموقع فقط.",
+                "body_en": "This is a fake post for testing the site.",
+                "published_by": people["office"].user,
+            },
+        )
+
+    def _bible(self, church):
+        for code in ("arb-vd", "eng-kjv"):
+            if not Translation.objects.filter(code=code).exists():
+                call_command("import_bible", code, stdout=self.stdout)
+            call_command(
+                "approve_bible",
+                church.name,
+                code,
+                "--approved-by",
+                "FAKE approval for local testing",
+                stdout=self.stdout,
+            )
 
     def _user(self, church, email, role, is_publisher):
         User = get_user_model()

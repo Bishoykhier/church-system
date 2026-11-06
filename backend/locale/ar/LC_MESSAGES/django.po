@@ -1,17 +1,22 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-06 17:27+0200\n"
+"POT-Creation-Date: 2026-11-06 22:25+0200\n"
 "Language: ar\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
 
 msgid "Your sign-in code"
 msgstr "رمز تسجيل الدخول"
 
 #, python-brace-format
-msgid "Your sign-in code is {code}. It expires in 10 minutes. If you did not try to sign in, change your password."
-msgstr "رمز تسجيل الدخول الخاص بك هو {code}. تنتهي صلاحيته خلال 10 دقائق. إذا لم تحاول تسجيل الدخول، فغيّر كلمة المرور."
+msgid ""
+"Your sign-in code is {code}. It expires in 10 minutes. If you did not try to "
+"sign in, change your password."
+msgstr ""
+"رمز تسجيل الدخول الخاص بك هو {code}. تنتهي صلاحيته خلال 10 دقائق. إذا لم "
+"تحاول تسجيل الدخول، فغيّر كلمة المرور."
 
 msgid "Reset your password"
 msgstr "إعادة تعيين كلمة المرور"
@@ -21,7 +26,8 @@ msgid ""
 "Use this link to reset your password. It expires in 1 hour: {link}\n"
 "If you did not ask for this, you can ignore this email."
 msgstr ""
-"استخدم هذا الرابط لإعادة تعيين كلمة المرور. تنتهي صلاحيته خلال ساعة واحدة: {link}\n"
+"استخدم هذا الرابط لإعادة تعيين كلمة المرور. تنتهي صلاحيته خلال ساعة واحدة: "
+"{link}\n"
 "إذا لم تطلب ذلك، يمكنك تجاهل هذه الرسالة."
 
 msgid "Confirm your new email address"
@@ -29,17 +35,23 @@ msgstr "تأكيد عنوان بريدك الإلكتروني الجديد"
 
 #, python-brace-format
 msgid ""
-"Use this link to confirm your new email address. It expires in 1 hour: {link}\n"
+"Use this link to confirm your new email address. It expires in 1 hour: "
+"{link}\n"
 "If you did not ask for this, you can ignore this email."
 msgstr ""
-"استخدم هذا الرابط لتأكيد عنوان بريدك الإلكتروني الجديد. تنتهي صلاحيته خلال ساعة واحدة: {link}\n"
+"استخدم هذا الرابط لتأكيد عنوان بريدك الإلكتروني الجديد. تنتهي صلاحيته خلال "
+"ساعة واحدة: {link}\n"
 "إذا لم تطلب ذلك، يمكنك تجاهل هذه الرسالة."
 
 msgid "Your email address was changed"
 msgstr "تم تغيير عنوان بريدك الإلكتروني"
 
-msgid "The email address for your account was changed. If this was not you, contact the church office right away."
-msgstr "تم تغيير عنوان البريد الإلكتروني لحسابك. إذا لم تكن أنت من فعل ذلك، فاتصل بمكتب الكنيسة فورًا."
+msgid ""
+"The email address for your account was changed. If this was not you, contact "
+"the church office right away."
+msgstr ""
+"تم تغيير عنوان البريد الإلكتروني لحسابك. إذا لم تكن أنت من فعل ذلك، فاتصل "
+"بمكتب الكنيسة فورًا."
 
 msgid "Pending"
 msgstr "قيد المراجعة"
@@ -86,6 +98,45 @@ msgstr "هذا الرابط غير صالح أو انتهت صلاحيته."
 msgid "Check the new address for a confirmation link."
 msgstr "تحقق من العنوان الجديد للعثور على رابط التأكيد."
 
+msgid "This search can't be used."
+msgstr "لا يمكن استخدام هذا البحث."
+
+msgid "Search for at least 2 characters."
+msgstr "ابحث عن حرفين على الأقل."
+
+msgid "Divine Liturgy"
+msgstr "القداس الإلهي"
+
+msgid "Class"
+msgstr "درس"
+
+msgid "Event"
+msgstr "مناسبة"
+
+msgid "Choose a photo smaller than 5 MB."
+msgstr "اختر صورة أصغر من 5 ميجابايت."
+
+msgid "Choose a JPEG, PNG or WebP photo."
+msgstr "اختر صورة بصيغة JPEG أو PNG أو WebP."
+
+msgid "This photo's dimensions are too large."
+msgstr "أبعاد هذه الصورة كبيرة جدًا."
+
+msgid "Confirm this before publishing a photo."
+msgstr "أكّد ذلك قبل نشر الصورة."
+
+msgid "Describe the photo for people who can't see it."
+msgstr "اكتب وصفًا للصورة لمن لا يستطيع رؤيتها."
+
+msgid "The end must be after the start."
+msgstr "يجب أن يكون وقت الانتهاء بعد وقت البدء."
+
+msgid "The last date can't be before the first."
+msgstr "لا يمكن أن يكون آخر موعد قبل أول موعد."
+
+msgid "This entry doesn't happen on that date."
+msgstr "هذا الموعد لا يقع في ذلك التاريخ."
+
 msgid "The service is unavailable."
 msgstr "الخدمة غير متاحة."
 
@@ -97,17 +148,24 @@ msgstr "تأكيد طلب الانضمام"
 
 #, python-brace-format
 msgid ""
-"Use this link to confirm your email and send your request. It expires in 2 days: {link}\n"
+"Use this link to confirm your email and send your request. It expires in 2 "
+"days: {link}\n"
 "If you did not ask for this, you can ignore this email."
 msgstr ""
-"استخدم هذا الرابط لتأكيد بريدك الإلكتروني وإرسال طلبك. تنتهي صلاحيته خلال يومين: {link}\n"
+"استخدم هذا الرابط لتأكيد بريدك الإلكتروني وإرسال طلبك. تنتهي صلاحيته خلال "
+"يومين: {link}\n"
 "إذا لم تطلب ذلك، يمكنك تجاهل هذه الرسالة."
 
 msgid "Someone tried to join with your email address"
 msgstr "حاول شخص ما الانضمام باستخدام بريدك الإلكتروني"
 
-msgid "Someone asked to join using this address, which already has an account or a request. No new request was made. If this was you, sign in or reset your password."
-msgstr "طلب شخص ما الانضمام باستخدام هذا العنوان المرتبط بالفعل بحساب أو طلب. لم يتم إنشاء طلب جديد. إذا كنت أنت من فعل ذلك، فسجّل الدخول أو أعد تعيين كلمة المرور."
+msgid ""
+"Someone asked to join using this address, which already has an account or a "
+"request. No new request was made. If this was you, sign in or reset your "
+"password."
+msgstr ""
+"طلب شخص ما الانضمام باستخدام هذا العنوان المرتبط بالفعل بحساب أو طلب. لم يتم "
+"إنشاء طلب جديد. إذا كنت أنت من فعل ذلك، فسجّل الدخول أو أعد تعيين كلمة المرور."
 
 msgid "Someone named you on a request to join"
 msgstr "ذكرك شخص ما في طلب انضمام"
@@ -119,24 +177,34 @@ msgid "Your request to join was approved"
 msgstr "تمت الموافقة على طلب انضمامك"
 
 #, python-brace-format
-msgid "Your request was approved. Use this link to set your password. It expires in 1 hour, and you can ask for a new one by resetting your password: {link}"
-msgstr "تمت الموافقة على طلبك. استخدم هذا الرابط لتعيين كلمة المرور. تنتهي صلاحيته خلال ساعة واحدة، ويمكنك طلب رابط جديد بإعادة تعيين كلمة المرور: {link}"
+msgid ""
+"Your request was approved. Use this link to set your password. It expires in "
+"1 hour, and you can ask for a new one by resetting your password: {link}"
+msgstr ""
+"تمت الموافقة على طلبك. استخدم هذا الرابط لتعيين كلمة المرور. تنتهي صلاحيته "
+"خلال ساعة واحدة، ويمكنك طلب رابط جديد بإعادة تعيين كلمة المرور: {link}"
 
 msgid "Your request to join"
 msgstr "طلب انضمامك"
 
-msgid "Your request to join could not be completed, and your details have been removed. If you think this is a mistake, please contact the church office."
-msgstr "تعذّر إكمال طلب انضمامك، وتمت إزالة بياناتك. إذا كنت تعتقد أن هذا خطأ، فيرجى الاتصال بمكتب الكنيسة."
+msgid ""
+"Your request to join could not be completed, and your details have been "
+"removed. If you think this is a mistake, please contact the church office."
+msgstr ""
+"تعذّر إكمال طلب انضمامك، وتمت إزالة بياناتك. إذا كنت تعتقد أن هذا خطأ، فيرجى "
+"الاتصال بمكتب الكنيسة."
 
 msgid "You have been invited to join"
 msgstr "تمت دعوتك إلى الانضمام"
 
 #, python-brace-format
 msgid ""
-"Use this link to accept your invitation and set a password. It expires in 30 days: {link}\n"
+"Use this link to accept your invitation and set a password. It expires in 30 "
+"days: {link}\n"
 "If you were not expecting this, you can ignore this email."
 msgstr ""
-"استخدم هذا الرابط لقبول دعوتك وتعيين كلمة مرور. تنتهي صلاحيته خلال 30 يومًا: {link}\n"
+"استخدم هذا الرابط لقبول دعوتك وتعيين كلمة مرور. تنتهي صلاحيته خلال 30 يومًا: "
+"{link}\n"
 "إذا لم تكن تتوقع هذه الرسالة، يمكنك تجاهلها."
 
 msgid "Awaiting email confirmation"
@@ -249,12 +317,6 @@ msgstr "تغيّر السجل منذ تقديم هذا الطلب."
 
 msgid "You don't have a record in the register yet."
 msgstr "ليس لديك سجل في الكنيسة بعد."
-
-msgid "This search can't be used."
-msgstr "لا يمكن استخدام هذا البحث."
-
-msgid "Search for at least 2 characters."
-msgstr "ابحث عن حرفين على الأقل."
 
 msgid "Choose a person."
 msgstr "اختر شخصًا."
