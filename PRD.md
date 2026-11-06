@@ -158,6 +158,8 @@ Priority key: **Must** is required for launch, **Should** is expected but can sl
 | --- | --- | --- |
 | L1 | Available as a website and as Android and iOS apps | Must |
 | L2 | Every screen works in Arabic with full right-to-left layout, and in English | Must |
+| L3 | The website has no public page and isn't listed by search engines | Must |
+| L4 | Every screen works by keyboard, has no serious accessibility issues, and fits a 375px-wide phone | Must |
 
 ## Stage 2 requirements
 

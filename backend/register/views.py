@@ -236,7 +236,11 @@ class FamilyListView(ChurchRecordsMixin, generics.ListCreateAPIView):
     pagination_class = Pagination
 
     def get_queryset(self):
-        return super().get_queryset().order_by("name", "id")
+        families = super().get_queryset().order_by("name", "id")
+        term = self.request.query_params.get("q", "").strip()
+        if len(term) > SEARCH_MAX_LENGTH or "\x00" in term:
+            raise ValidationError({"q": _("This search can't be used.")})
+        return families.filter(name__icontains=term) if term else families
 
     def perform_create(self, serializer):
         with transaction.atomic():

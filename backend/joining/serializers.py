@@ -152,14 +152,31 @@ class VouchingRowSerializer(serializers.ModelSerializer):
         read_only_fields = fields
 
 
-class OfficeListSerializer(serializers.ModelSerializer):
+class _VoucherNameMixin(serializers.Serializer):
+    voucher_name = serializers.SerializerMethodField()
+
+    def get_voucher_name(self, request):
+        person = Person.objects.filter(user_id=request.voucher_id).first()
+        return str(person) if person else ""
+
+
+class OfficeListSerializer(_VoucherNameMixin, serializers.ModelSerializer):
     class Meta:
         model = JoinRequest
-        fields = ["id", "name_ar", "name_en", "status", "assisted", "voucher", "expires_at"]
+        fields = [
+            "id",
+            "name_ar",
+            "name_en",
+            "status",
+            "assisted",
+            "voucher",
+            "voucher_name",
+            "expires_at",
+        ]
         read_only_fields = fields
 
 
-class OfficeDetailSerializer(serializers.ModelSerializer):
+class OfficeDetailSerializer(_VoucherNameMixin, serializers.ModelSerializer):
     possible_duplicates = serializers.SerializerMethodField()
 
     class Meta:
@@ -176,6 +193,7 @@ class OfficeDetailSerializer(serializers.ModelSerializer):
             "status",
             "assisted",
             "voucher",
+            "voucher_name",
             "vouched_by",
             "vouched_at",
             "decided_by",

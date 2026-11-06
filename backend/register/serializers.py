@@ -158,9 +158,22 @@ class FamilyDetailSerializer(serializers.ModelSerializer):
 
 
 class SacramentSerializer(_ChurchScopedSerializer):
+    person_name = serializers.CharField(source="person.__str__", read_only=True)
+    spouse_display_name = serializers.CharField(read_only=True)
+
     class Meta:
         model = SacramentRecord
-        fields = ["id", "person", "kind", "date", "place", "spouse", "spouse_name"]
+        fields = [
+            "id",
+            "person",
+            "person_name",
+            "kind",
+            "date",
+            "place",
+            "spouse",
+            "spouse_name",
+            "spouse_display_name",
+        ]
 
     def scoped_fields(self):
         return {"person": Person.objects.all(), "spouse": Person.objects.all()}
@@ -212,7 +225,32 @@ class ChangeRequestCreateSerializer(ProposedValuesSerializer):
 
 
 class ChangeRequestSerializer(serializers.ModelSerializer):
+    person_name = serializers.CharField(source="person.__str__", read_only=True)
+    current = serializers.SerializerMethodField()
+
     class Meta:
         model = ChangeRequest
-        fields = ["id", "person", "sacrament", "proposed", "status", "created_at", "reviewed_at"]
+        fields = [
+            "id",
+            "person",
+            "person_name",
+            "sacrament",
+            "current",
+            "proposed",
+            "status",
+            "created_at",
+            "reviewed_at",
+        ]
         read_only_fields = fields
+
+    def get_current(self, change):
+        """The record's values today, so a reviewer can compare them with the proposal."""
+        record = change.sacrament
+        if record is None:
+            return None
+        return {
+            "kind": record.kind,
+            "date": record.date,
+            "place": record.place,
+            "spouse_name": record.spouse_display_name,
+        }

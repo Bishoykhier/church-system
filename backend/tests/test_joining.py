@@ -538,6 +538,19 @@ def test_invitation_creates_an_active_account_without_vouching(api, invite, logi
     assert "token" in login("invited@example.test", password=NEW_PASSWORD).data
 
 
+def test_invitation_accepts_blank_optional_fields_from_the_website(api, invite):
+    token = invite()
+    data = accept_data(
+        name_ar="",
+        gender="",
+        phone="+20 100 123 4567",
+        address="FAKE test street",
+        password="e2e-Fake-Password-for-tests-9",
+    )
+    response = api.post("/api/joining/invitations/accept/", data, HTTP_X_JOIN_TOKEN=token)
+    assert response.status_code == 201, response.data
+
+
 def test_invitation_works_only_once(api, invite):
     token = invite()
     url = "/api/joining/invitations/accept/"

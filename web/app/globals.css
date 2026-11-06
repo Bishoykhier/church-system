@@ -1,0 +1,96 @@
+:root {
+  --lapis: #1b3a82;
+  --lapis-deep: #142c63;
+  --gold-leaf: #b5892e;
+  --limewash: #edeee8;
+  --limewash-deep: #dfe1d8;
+  --ink: #16213d;
+  --ink-quiet: #4a5470;
+  --cinnabar: #a32a1e;
+  --verdigris: #2f6b5e;
+  --white: #ffffff;
+
+  --font-heading: var(--font-display), "Noto Kufi Arabic", sans-serif;
+  --font-body: var(--font-text), "Segoe UI", Tahoma, sans-serif;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+
+  --measure: 42rem;
+  --control-height: 3rem;
+  --radius: 4px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 112.5%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--limewash);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 350;
+  line-height: 1.65;
+}
+
+html[dir="rtl"] body {
+  line-height: 1.85;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 500;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Kufic letters stay in the arch's large title: they get hard to read at smaller sizes. */
+h1 {
+  font-family: var(--font-heading);
+}
+
+h2 {
+  font-size: 1.3rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--lapis);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--lapis);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

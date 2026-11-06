@@ -34,7 +34,8 @@ The system is two front ends sharing one custom Django API and one PostgreSQL da
 
 | Area | Decision | What it means in practice |
 | --- | --- | --- |
-| Website | Next.js | Used by staff, servants and members |
+| Website | Next.js | Used by staff, servants and members; it forwards `/api/` to Django, so the browser sees one site |
+| Website privacy | No public page, no search indexing, no caching of signed-in pages, no analytics or outside scripts, a strict content security policy | Signed-in data is only fetched in the browser; private tokens leave the address bar once read |
 | Mobile app | Expo, for Android and iOS | Requires Apple and Google developer accounts and store reviews |
 | Backend | Django API | Every access rule is enforced here, never only in the screens |
 | Office tools | Django admin panel | Internal tasks only, with restricted accounts |
@@ -178,6 +179,16 @@ flowchart LR
 
 **Class attendance (stage 2).** Servants mark attendance for their own classes. Divine Liturgy attendance is never recorded.
 
+## Website design
+
+The website is Arabic-first, built for phones and older eyes, in lapis and gold leaf with Coptic details. Its one bold element is a lapis arch, drawn from monastery doorways, which holds each screen's title.
+
+- **Colours:** lapis `#1B3A82`, limewash `#EDEEE8`, ink `#16213D`, gold leaf `#B5892E` for thin decorative lines only, cinnabar `#A32A1E` for errors and irreversible actions, verdigris `#2F6B5E` for success.
+- **Type:** Reem Kufi for headings and Readex Pro for everything else, stored with the site, with body text at 18px or more.
+- **Layout:** plain rows rather than cards, using logical CSS so Arabic and English mirror correctly. Phones get bottom navigation, and desktops a side panel.
+- **Motion:** only the gold line drawing around the arch on the home screen, which respects the reduced-motion setting.
+- **Sacred images:** none. The cross and woven band are simple drawn patterns, and the cross is a placeholder until a priest approves the final form.
+
 ## Launch conditions and risks
 
 No real member data goes in until all three stage 1 conditions below are met.
@@ -236,6 +247,8 @@ These need an answer before the work that depends on them starts.
 - [ ] Check whether existing curriculum materials need a publisher's permission.
 - [ ] Decide whether a guardian can see a child's confession-father link.
 - [ ] Decide whether priests can see exam results and class attendance.
+- [ ] Have a priest approve the cross and woven band on the website's arch.
+- [ ] Have a church member review all the Arabic wording in `web/messages/ar.json`.
 - [ ] Choose an email provider, at the same time as hosting.
 - [ ] Decide who may assign roles. For now, it takes a server command, with no API.
 - [ ] Decide who oversees the audit log. For now, reading it takes a server command, with no API.

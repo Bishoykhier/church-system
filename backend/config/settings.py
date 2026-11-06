@@ -115,7 +115,11 @@ EMAIL_BACKEND = os.environ.get(
     else "django.core.mail.backends.smtp.EmailBackend",
 )
 DEFAULT_FROM_EMAIL = os.environ.get("DJANGO_DEFAULT_FROM_EMAIL", "no-reply@example.test")
+EMAIL_FILE_PATH = os.environ.get("DJANGO_EMAIL_FILE_PATH")
 FRONTEND_URL = os.environ.get("DJANGO_FRONTEND_URL", "http://localhost:3000").rstrip("/")
+
+# The website forwards /api/ to Django, so requests arrive with the website's address as origin.
+CSRF_TRUSTED_ORIGINS = [FRONTEND_URL]
 
 # Never log passwords, codes or tokens. Step 3's audit log replaces this for lasting records.
 LOGGING = {

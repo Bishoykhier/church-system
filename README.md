@@ -1,6 +1,6 @@
 # Orthodox Church System
 
-The plan lives in [SPEC.md](SPEC.md) and [PRD.md](PRD.md). So far, the backend has its foundations, accounts, roles, the register and joining, with no screens yet.
+The plan lives in [SPEC.md](SPEC.md) and [PRD.md](PRD.md). So far, there's a backend with accounts, roles, the register and joining, and a website for all of them.
 
 **Use made-up data only.** No real member data goes in until the launch conditions in `SPEC.md` are met.
 
@@ -8,6 +8,7 @@ The plan lives in [SPEC.md](SPEC.md) and [PRD.md](PRD.md). So far, the backend h
 
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/), running
 - [uv](https://docs.astral.sh/uv/), which installs the right Python version for you
+- [Node.js](https://nodejs.org/), for the website
 - GNU gettext, only if you change translations
 
 ## First-time setup
@@ -90,6 +91,32 @@ Then load the lawyer-approved consent wording, from one Arabic and one English t
 
 ```bash
 uv run python manage.py set_consent_wording "Church name" arabic.txt english.txt
+```
+
+## The website
+
+The first time, install its packages from the `web` folder:
+
+```bash
+npm install
+```
+
+With the database and the backend server running, start the website from the `web` folder, then open <http://localhost:3000>:
+
+```bash
+npm run dev
+```
+
+Before committing, check it from the `web` folder:
+
+```bash
+npm run lint
+```
+
+Run the browser tests. They need Docker running, use a throwaway database called `church_e2e`, and take several minutes. Stop `npm run dev` first. The first time, also run `npx playwright install chromium`:
+
+```bash
+npx playwright test
 ```
 
 ## Signing in during development

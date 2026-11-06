@@ -295,6 +295,22 @@ class ReassignView(StaffView):
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
+class AssistedOptionsView(StaffView):
+    """What the assisted form needs. Unlike the public form, it stays open during a pause."""
+
+    action = Action.JOIN_MANAGE
+
+    def get(self, request):
+        church = request.user.church
+        people = active_vouchers(church).select_related("person")
+        return Response(
+            {
+                "vouchers": VoucherOptionSerializer(people, many=True).data,
+                "consent": _wording_data(services.current_wording(church)),
+            }
+        )
+
+
 class AssistedView(StaffView):
     action = Action.JOIN_MANAGE
 
@@ -318,6 +334,16 @@ class SettingsView(StaffView):
 
     def get(self, request):
         return Response(_settings_data(services.settings_for(request.user.church)))
+
+
+class RegistrationStateView(StaffView):
+    """Priests can pause registrations, so they can see the state, but never the link."""
+
+    action = Action.JOIN_PAUSE
+
+    def get(self, request):
+        found = services.settings_for(request.user.church)
+        return Response({"registrations_paused": found.registrations_paused})
 
 
 class ReplaceLinkView(StaffView):
