@@ -69,18 +69,25 @@ Priority key: **Must** is required for launch, **Should** is expected but can sl
 | A2 | Users can reset a forgotten password | Must |
 | A3 | Staff can invite a person, which activates their account without vouching | Must |
 | A4 | A person can request access through a church link and must name a priest or servant | Must |
-| A5 | Pending accounts can see only their own request form | Must |
+| A5 | Applicants have no account until approved, and can see only their own request form through a private link | Must |
 | A6 | The named priest or servant can vouch for or decline a request | Must |
 | A7 | Office staff approve requests only after someone has vouched | Must |
 | A8 | The system logs who vouched and who approved | Must |
 | A9 | Staff can pause new registrations at any time | Must |
-| A10 | Office staff can register members who struggle with email, with the design still to be agreed | Should |
+| A10 | Office staff can enter a request for a member who struggles with email, recording a signed paper consent form; vouching and approval still apply, and the person gets no login | Should |
 | A11 | Everyone accepts the lawyer-approved consent wording before getting access, on the request form or at first sign-in after an invitation; the date and wording version are recorded | Must |
 | A12 | Staff, priests and servants enter a code sent by email at sign-in; members use a password only | Must |
+| A13 | An email must be confirmed before anyone sees a request; unconfirmed requests are deleted after 2 days | Must |
+| A14 | Unanswered requests expire after 30 days, and the office can reassign a request to another priest or servant | Must |
+| A15 | Office staff can replace the church link at any time | Must |
+| A16 | The office sees possible duplicates before approving | Should |
+| A17 | Expiring, declining, cancelling or approving a request removes the applicant's details from it | Must |
 
 **Acceptance criteria**
 
-- A pending or declined account cannot retrieve any church data, including through the API directly.
+- An applicant or declined person has no account, and so can't retrieve any church data, including through the API directly.
+- A reply from the public form is the same whether or not the email already has an account.
+- A person and login appear only after approval, and no step can be skipped.
 - A request without a named priest or servant cannot be submitted.
 - While registrations are paused, no new request can be submitted, and staff can resume them.
 - An account without recorded consent cannot retrieve church data.
@@ -232,7 +239,9 @@ The legal points in this document are an unverified working understanding of Egy
 - Can a guardian see a child's confession-father link?
 - Can priests see exam results and class attendance?
 - Who writes and enters the curriculum, and do existing materials need a publisher's permission?
-- How does office-assisted registration work?
+- Is a signed paper form valid consent for assisted registration?
+- Is showing priest and servant names to anyone with the church link acceptable?
+- What happens when the consent wording changes? For now, earlier consent stays valid.
 - Which email provider will the system use? This gets decided with hosting.
 - Who may assign roles? For now, it takes a server command, with no API.
 - Who oversees the audit log? For now, reading it takes a server command, with no API.

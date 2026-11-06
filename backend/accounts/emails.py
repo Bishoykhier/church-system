@@ -1,3 +1,4 @@
+from smtplib import SMTPException
 from urllib.parse import urlencode
 
 from django.conf import settings
@@ -5,13 +6,20 @@ from django.core.mail import send_mail
 from django.utils import translation
 from django.utils.translation import gettext as _
 
+# What a broken or unreachable email service raises.
+EMAIL_FAILURES = (SMTPException, OSError)
 
-def _send(user, recipient, subject, body):
-    with translation.override(user.church.default_language):
+
+def send_in_church_language(church, recipient, subject, body):
+    with translation.override(church.default_language):
         send_mail(str(subject()), str(body()), None, [recipient])
 
 
-def _link(path, **params):
+def _send(user, recipient, subject, body):
+    send_in_church_language(user.church, recipient, subject, body)
+
+
+def build_link(path, **params):
     return f"{settings.FRONTEND_URL}{path}?{urlencode(params)}"
 
 
@@ -28,7 +36,7 @@ def send_login_code(user, code):
 
 
 def send_password_reset(user, uid, token):
-    link = _link("/reset-password", uid=uid, token=token)
+    link = build_link("/reset-password", uid=uid, token=token)
     _send(
         user,
         user.email,
@@ -41,7 +49,7 @@ def send_password_reset(user, uid, token):
 
 
 def send_email_change_link(user, new_email, token):
-    link = _link("/confirm-email", token=token)
+    link = build_link("/confirm-email", token=token)
     _send(
         user,
         new_email,

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-05 00:52+0200\n"
+"POT-Creation-Date: 2026-11-06 17:27+0200\n"
 "Language: ar\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
@@ -92,6 +92,104 @@ msgstr "الخدمة غير متاحة."
 msgid "The service is running."
 msgstr "الخدمة تعمل."
 
+msgid "Confirm your request to join"
+msgstr "تأكيد طلب الانضمام"
+
+#, python-brace-format
+msgid ""
+"Use this link to confirm your email and send your request. It expires in 2 days: {link}\n"
+"If you did not ask for this, you can ignore this email."
+msgstr ""
+"استخدم هذا الرابط لتأكيد بريدك الإلكتروني وإرسال طلبك. تنتهي صلاحيته خلال يومين: {link}\n"
+"إذا لم تطلب ذلك، يمكنك تجاهل هذه الرسالة."
+
+msgid "Someone tried to join with your email address"
+msgstr "حاول شخص ما الانضمام باستخدام بريدك الإلكتروني"
+
+msgid "Someone asked to join using this address, which already has an account or a request. No new request was made. If this was you, sign in or reset your password."
+msgstr "طلب شخص ما الانضمام باستخدام هذا العنوان المرتبط بالفعل بحساب أو طلب. لم يتم إنشاء طلب جديد. إذا كنت أنت من فعل ذلك، فسجّل الدخول أو أعد تعيين كلمة المرور."
+
+msgid "Someone named you on a request to join"
+msgstr "ذكرك شخص ما في طلب انضمام"
+
+msgid "A request to join names you. Please sign in to review it."
+msgstr "يذكرك أحد طلبات الانضمام. يرجى تسجيل الدخول لمراجعته."
+
+msgid "Your request to join was approved"
+msgstr "تمت الموافقة على طلب انضمامك"
+
+#, python-brace-format
+msgid "Your request was approved. Use this link to set your password. It expires in 1 hour, and you can ask for a new one by resetting your password: {link}"
+msgstr "تمت الموافقة على طلبك. استخدم هذا الرابط لتعيين كلمة المرور. تنتهي صلاحيته خلال ساعة واحدة، ويمكنك طلب رابط جديد بإعادة تعيين كلمة المرور: {link}"
+
+msgid "Your request to join"
+msgstr "طلب انضمامك"
+
+msgid "Your request to join could not be completed, and your details have been removed. If you think this is a mistake, please contact the church office."
+msgstr "تعذّر إكمال طلب انضمامك، وتمت إزالة بياناتك. إذا كنت تعتقد أن هذا خطأ، فيرجى الاتصال بمكتب الكنيسة."
+
+msgid "You have been invited to join"
+msgstr "تمت دعوتك إلى الانضمام"
+
+#, python-brace-format
+msgid ""
+"Use this link to accept your invitation and set a password. It expires in 30 days: {link}\n"
+"If you were not expecting this, you can ignore this email."
+msgstr ""
+"استخدم هذا الرابط لقبول دعوتك وتعيين كلمة مرور. تنتهي صلاحيته خلال 30 يومًا: {link}\n"
+"إذا لم تكن تتوقع هذه الرسالة، يمكنك تجاهلها."
+
+msgid "Awaiting email confirmation"
+msgstr "في انتظار تأكيد البريد الإلكتروني"
+
+msgid "Awaiting vouching"
+msgstr "في انتظار التزكية"
+
+msgid "Vouched"
+msgstr "تمت التزكية"
+
+msgid "Approved"
+msgstr "تمت الموافقة"
+
+msgid "Declined"
+msgstr "مرفوض"
+
+msgid "Cancelled"
+msgstr "ملغى"
+
+msgid "Expired"
+msgstr "منتهي الصلاحية"
+
+msgid "Online"
+msgstr "عبر الإنترنت"
+
+msgid "Signed paper form"
+msgstr "نموذج ورقي موقّع"
+
+msgid "Give a name in Arabic or English."
+msgstr "أدخل اسمًا بالعربية أو الإنجليزية."
+
+msgid "Please read and accept the current wording."
+msgstr "يرجى قراءة النص الحالي والموافقة عليه."
+
+msgid "Record the signed paper form first."
+msgstr "سجّل النموذج الورقي الموقّع أولًا."
+
+msgid "This email already has an account."
+msgstr "هذا البريد الإلكتروني مرتبط بحساب بالفعل."
+
+msgid "This request can no longer be changed."
+msgstr "لم يعد من الممكن تغيير هذا الطلب."
+
+msgid "Requests to join aren't open at the moment."
+msgstr "طلبات الانضمام غير متاحة حاليًا."
+
+msgid "Check your email to continue. The link expires in 2 days."
+msgstr "تحقق من بريدك الإلكتروني للمتابعة. تنتهي صلاحية الرابط خلال يومين."
+
+msgid "Choose a valid status."
+msgstr "اختر حالة صحيحة."
+
 msgid "Left"
 msgstr "غادر"
 
@@ -113,15 +211,6 @@ msgstr "الميرون"
 msgid "Marriage"
 msgstr "الزواج"
 
-msgid "Approved"
-msgstr "تمت الموافقة"
-
-msgid "Declined"
-msgstr "مرفوض"
-
-msgid "Cancelled"
-msgstr "ملغى"
-
 msgid "Enter a valid phone number."
 msgstr "أدخل رقم هاتف صحيحًا."
 
@@ -139,9 +228,6 @@ msgstr "اختر الزوج أو الزوجة من السجل أو اكتب ال
 
 msgid "This person has a login, so only they can change this email."
 msgstr "لدى هذا الشخص حساب، لذا يمكنه وحده تغيير هذا البريد الإلكتروني."
-
-msgid "Give a name in Arabic or English."
-msgstr "أدخل اسمًا بالعربية أو الإنجليزية."
 
 msgid "A person can't be their own spouse."
 msgstr "لا يمكن أن يكون الشخص زوجًا لنفسه."

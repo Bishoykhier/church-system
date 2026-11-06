@@ -39,6 +39,11 @@ class ResetAccountThrottle(_SubmittedAccountThrottle):
     field = "email"
 
 
+class JoinEmailThrottle(_SubmittedAccountThrottle):
+    scope = "join_email"
+    field = "email"
+
+
 class SensitiveUserThrottle(SimpleRateThrottle):
     """Limit password guesses from inside a signed-in session."""
 

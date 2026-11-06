@@ -1,7 +1,7 @@
 """The stage 1 rows of the SPEC.md permissions table. Anything not listed here is denied.
 
 These rules only check the role. Rules that also depend on a record, such as "own family" or
-"vouch when named", must be checked by the feature that creates that record, in steps 3 and 4.
+"vouch when named", are checked by the features that own those records: register and joining.
 """
 
 from dataclasses import dataclass
@@ -26,6 +26,9 @@ class Action(StrEnum):
     JOIN_VIEW_OWN = "join.view_own"
     JOIN_VOUCH = "join.vouch"
     JOIN_APPROVE = "join.approve"
+    JOIN_INVITE = "join.invite"
+    JOIN_MANAGE = "join.manage"
+    JOIN_PAUSE = "join.pause"
     POST_READ = "post.read"
     SCHEDULE_READ = "schedule.read"
     POST_PUBLISH = "post.publish"
@@ -50,6 +53,9 @@ RULES = {
     Action.JOIN_VIEW_OWN: Rule(EVERYONE),
     Action.JOIN_VOUCH: Rule(frozenset({Role.SERVANT, Role.PRIEST})),
     Action.JOIN_APPROVE: Rule(frozenset({Role.OFFICE})),
+    Action.JOIN_INVITE: Rule(frozenset({Role.OFFICE})),
+    Action.JOIN_MANAGE: Rule(frozenset({Role.OFFICE})),
+    Action.JOIN_PAUSE: Rule(OFFICE_AND_PRIEST),
     Action.POST_READ: Rule(EVERYONE),
     Action.SCHEDULE_READ: Rule(EVERYONE),
     Action.POST_PUBLISH: Rule(OFFICE_AND_PRIEST, needs_publisher=True),

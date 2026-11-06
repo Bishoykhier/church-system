@@ -1,6 +1,6 @@
 # Orthodox Church System
 
-The plan lives in [SPEC.md](SPEC.md) and [PRD.md](PRD.md). So far, the backend has its foundations, accounts, roles and the register, with no screens yet.
+The plan lives in [SPEC.md](SPEC.md) and [PRD.md](PRD.md). So far, the backend has its foundations, accounts, roles, the register and joining, with no screens yet.
 
 **Use made-up data only.** No real member data goes in until the launch conditions in `SPEC.md` are met.
 
@@ -70,6 +70,26 @@ Read the audit log, newest first. You can filter with `--target`, `--actor`, `--
 
 ```bash
 uv run python manage.py read_audit_log --limit 20
+```
+
+Close requests that have run out of time. Once hosted, this needs to run on a schedule:
+
+```bash
+uv run python manage.py expire_join_requests
+```
+
+## Setting up a real church
+
+Don't do this until the launch conditions in `SPEC.md` are met. This creates the church and invites its first office user:
+
+```bash
+uv run python manage.py bootstrap_church "Church name" office@example.com
+```
+
+Then load the lawyer-approved consent wording, from one Arabic and one English text file:
+
+```bash
+uv run python manage.py set_consent_wording "Church name" arabic.txt english.txt
 ```
 
 ## Signing in during development

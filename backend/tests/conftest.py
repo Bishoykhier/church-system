@@ -7,10 +7,19 @@ from django.contrib.auth import get_user_model
 from rest_framework.test import APIClient
 
 from churches.models import Church
+from joining.models import ConsentRecord, ConsentWording
 from register.models import Person
 
 User = get_user_model()
 PASSWORD = "fake-Password-for-tests-1"
+
+
+def fake_wording(church):
+    return ConsentWording.objects.get_or_create(
+        church=church,
+        version=1,
+        defaults={"text_ar": "نص موافقة تجريبي", "text_en": "FAKE consent wording"},
+    )[0]
 
 
 @pytest.fixture
@@ -20,10 +29,18 @@ def church(db):
 
 @pytest.fixture
 def make_user(church):
-    def _make_user(email="member@example.test", role=User.Role.MEMBER, **fields):
+    def _make_user(email="member@example.test", role=User.Role.MEMBER, consent=True, **fields):
         fields.setdefault("status", User.Status.ACTIVE)
         fields.setdefault("church", church)
-        return User.objects.create_user(email=email, password=PASSWORD, role=role, **fields)
+        user = User.objects.create_user(email=email, password=PASSWORD, role=role, **fields)
+        if consent:
+            ConsentRecord.objects.create(
+                church=user.church,
+                wording=fake_wording(user.church),
+                source=ConsentRecord.Source.ONLINE,
+                user=user,
+            )
+        return user
 
     return _make_user
 

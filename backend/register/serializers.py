@@ -10,7 +10,7 @@ ADULT_AGE = 18
 PHONE_VALIDATOR = RegexValidator(r"^\+?[\d\s-]{6,30}$", _("Enter a valid phone number."))
 
 
-def _validate_adult(value):
+def validate_adult(value):
     today = timezone.localdate()
     if value > today:
         raise serializers.ValidationError(_("The date can't be in the future."))
@@ -125,7 +125,7 @@ class PersonDetailSerializer(_ChurchScopedSerializer):
         return person.user_id is not None
 
     def validate_date_of_birth(self, value):
-        return _validate_adult(value)
+        return validate_adult(value)
 
     def validate_email(self, value):
         value = normalize_identifier(value)

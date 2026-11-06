@@ -1,5 +1,3 @@
-from smtplib import SMTPException
-
 from django.contrib.auth import authenticate, get_user_model, update_session_auth_hash
 from django.contrib.auth import logout as django_logout
 from django.contrib.auth.password_validation import validate_password
@@ -19,6 +17,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from accounts import emails, services
+from accounts.emails import EMAIL_FAILURES
 from accounts.models import LoginChallenge, normalize_identifier
 from accounts.serializers import (
     EmailChangeConfirmSerializer,
@@ -41,9 +40,6 @@ from audit import services as audit
 from register.models import Person
 
 User = get_user_model()
-
-# What a broken or unreachable email service raises.
-EMAIL_FAILURES = (SMTPException, OSError)
 
 
 def _validated(serializer_class, request):

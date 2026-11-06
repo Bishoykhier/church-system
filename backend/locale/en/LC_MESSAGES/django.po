@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-05 00:52+0200\n"
+"POT-Creation-Date: 2026-11-06 17:27+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -100,6 +100,100 @@ msgstr ""
 msgid "The service is running."
 msgstr ""
 
+msgid "Confirm your request to join"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"Use this link to confirm your email and send your request. It expires in 2 days: {link}\n"
+"If you did not ask for this, you can ignore this email."
+msgstr ""
+
+msgid "Someone tried to join with your email address"
+msgstr ""
+
+msgid "Someone asked to join using this address, which already has an account or a request. No new request was made. If this was you, sign in or reset your password."
+msgstr ""
+
+msgid "Someone named you on a request to join"
+msgstr ""
+
+msgid "A request to join names you. Please sign in to review it."
+msgstr ""
+
+msgid "Your request to join was approved"
+msgstr ""
+
+#, python-brace-format
+msgid "Your request was approved. Use this link to set your password. It expires in 1 hour, and you can ask for a new one by resetting your password: {link}"
+msgstr ""
+
+msgid "Your request to join"
+msgstr ""
+
+msgid "Your request to join could not be completed, and your details have been removed. If you think this is a mistake, please contact the church office."
+msgstr ""
+
+msgid "You have been invited to join"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"Use this link to accept your invitation and set a password. It expires in 30 days: {link}\n"
+"If you were not expecting this, you can ignore this email."
+msgstr ""
+
+msgid "Awaiting email confirmation"
+msgstr ""
+
+msgid "Awaiting vouching"
+msgstr ""
+
+msgid "Vouched"
+msgstr ""
+
+msgid "Approved"
+msgstr ""
+
+msgid "Declined"
+msgstr ""
+
+msgid "Cancelled"
+msgstr ""
+
+msgid "Expired"
+msgstr ""
+
+msgid "Online"
+msgstr ""
+
+msgid "Signed paper form"
+msgstr ""
+
+msgid "Give a name in Arabic or English."
+msgstr ""
+
+msgid "Please read and accept the current wording."
+msgstr ""
+
+msgid "Record the signed paper form first."
+msgstr ""
+
+msgid "This email already has an account."
+msgstr ""
+
+msgid "This request can no longer be changed."
+msgstr ""
+
+msgid "Requests to join aren't open at the moment."
+msgstr ""
+
+msgid "Check your email to continue. The link expires in 2 days."
+msgstr ""
+
+msgid "Choose a valid status."
+msgstr ""
+
 msgid "Left"
 msgstr ""
 
@@ -121,15 +215,6 @@ msgstr ""
 msgid "Marriage"
 msgstr ""
 
-msgid "Approved"
-msgstr ""
-
-msgid "Declined"
-msgstr ""
-
-msgid "Cancelled"
-msgstr ""
-
 msgid "Enter a valid phone number."
 msgstr ""
 
@@ -146,9 +231,6 @@ msgid "Give a spouse from the register or a name, not both."
 msgstr ""
 
 msgid "This person has a login, so only they can change this email."
-msgstr ""
-
-msgid "Give a name in Arabic or English."
 msgstr ""
 
 msgid "A person can't be their own spouse."

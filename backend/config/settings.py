@@ -22,6 +22,7 @@ INSTALLED_APPS = [
     "accounts",
     "audit",
     "register",
+    "joining",
 ]
 
 MIDDLEWARE = [
@@ -97,6 +98,7 @@ REST_FRAMEWORK = {
         "auth_ip": "60/min",
         "login_account": "10/hour",
         "reset_account": "5/hour",
+        "join_email": "3/hour",
         "sensitive": "10/hour",
     },
 }

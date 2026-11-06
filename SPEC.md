@@ -56,8 +56,11 @@ A person record and a login are separate things, so someone can exist in the reg
 | Person | Names in Arabic and English, date of birth, gender, phone, email, address | 1 |
 | Family | Links between family members; adults only in stage 1 | 1 |
 | User account | Login, role, status (pending, active, suspended, closed), link to one person | 1 |
-| Consent record | Person, date, wording version | 1 |
-| Join request | Applicant details, named priest or servant, who vouched, who approved, dates | 1 |
+| Consent record | Wording version, date, source (online or signed paper), who recorded it; links to the request, person and login | 1 |
+| Consent wording | Version, Arabic and English text, whether it's current | 1 |
+| Invitation | Email, names, role, who invited, expiry; only a hash of its link is stored | 1 |
+| Join settings | The church's replaceable link, and whether registrations are paused | 1 |
+| Join request | Applicant details until decided, named priest or servant, status, who vouched, who decided, dates; only a hash of its private link is stored | 1 |
 | Sacrament record | Baptism, chrismation or marriage, with date and place | 1 |
 | Change request | Proposed change to a church record, with reviewer and outcome | 1 |
 | Audit log | Who changed or viewed sensitive data, and when | 1 |
@@ -89,7 +92,7 @@ Each person sees the least the role needs, and every rule is enforced by the bac
 | Class attendance (stage 2) | Own only | Child's | Mark for own class | No access | To be decided |
 | Posts and schedule | Read | Read | Read | Publish, if named | Publish, if named |
 
-**Pending accounts** can see only their own request form until approved.
+**People who aren't approved yet** have no account. They can see only their own request form, through a private link.
 
 **Other churches:** no user can ever see another church's data. Automated tests must prove this before stage 3.
 
@@ -101,21 +104,32 @@ Each person sees the least the role needs, and every rule is enforced by the bac
 - The register refuses anyone under 18 until stage 2, so date of birth is required for now.
 - A record outside your reach, whether another person's or another church's, returns "not found" to staff, so a response never confirms that it exists.
 
+**Joining rules:**
+
+- An applicant has no account until they're approved, so there's nothing to sign in to and no password stored for someone unapproved.
+- An email must be confirmed before anyone sees a request, and unconfirmed requests are deleted after 2 days.
+- Unanswered requests expire after 30 days, and the office can reassign one to another priest or servant. Expiring, declining, cancelling or approving a request removes the applicant's details from it.
+- The church link only opens the request form, and office staff can replace it at any time. It shows the names of priests and servants, with no contact details.
+- A reply from the public form never reveals whether an email already has an account.
+- Only office staff invite, approve, reassign and replace the link. Office staff and priests can pause registrations. Pausing stops new requests, but not reviews in progress.
+- The office sees possible duplicates, by name, date of birth or email, before approving. It's a warning, and the office decides.
+- An account with no consent record can't retrieve church data.
+
 **Audit log:** it records every change, plus staff or priests viewing another person's record or searching the register. People viewing their own record isn't logged. Events hold field names but no old or new values, and a database trigger blocks changing or deleting them. Reading the log takes a server command, and that is logged too.
 
 ## Key flows
 
-Joining is the main security check in stage 1, because the office cannot know 2,000+ families by sight. The approval record logs who vouched and who approved. Everyone accepts the lawyer-approved consent wording before getting access, on the request form or at first sign-in after an invitation, and the date and wording version are recorded.
+Joining is the main security check in stage 1, because the office cannot know 2,000+ families by sight. The approval record logs who vouched and who approved. Everyone accepts the lawyer-approved consent wording before getting access, on the request form or when accepting an invitation, and the date and wording version are recorded. For members who struggle with email, office staff enter the request and record a signed paper form; the vouching and approval are the same, and the person gets no login.
 
 ```mermaid
 flowchart LR
-    A["Request through church link<br/>Accepts consent on the form"] --> B["Account pending<br/>Sees only own form"]
+    A["Request through church link<br/>Accepts consent on the form"] --> B["Email confirmed<br/>Private link, no account"]
     B --> C{Priest or servant vouches?}
     C -- yes --> D{Office approves?}
     C -- no --> E[Declined, no access]
     D -- no --> E
     D -- yes --> F["Account active<br/>Access set by role"]
-    G["Staff invitation<br/>Accepts consent at first sign-in"] -- "staff already know this person, so no vouching step" --> F
+    G["Staff invitation<br/>Accepts consent with the link"] -- "staff already know this person, so no vouching step" --> F
 ```
 
 **Member edits (stage 1)**
@@ -188,7 +202,7 @@ The legal points in this spec are an unverified working understanding of Egypt's
 | Email-based two-step codes | A hacked email account can receive both the password reset and the code, exposing a staff account | The security reviewer assesses it before launch |
 | Approval workload | About 110 families a week, likely 250+ individual approvals if families average two adults | Use the vouching log to spot backlogs; add servant approval if needed |
 | No rehearsal | The first real test involves the whole church | Keep a switch to pause new registrations on announcement day |
-| Elderly members and email | Many may struggle with sign-up, which threatens the 70% target | Design an office-assisted registration path |
+| Elderly members and email | Many may struggle with sign-up, which threatens the 70% target | Office-assisted registration with signed paper consent |
 | Scope for one person | Web, mobile and backend, in two programming languages | Cut Bible search and bookmarks first if time runs short |
 
 ## Build order
@@ -213,7 +227,11 @@ These need an answer before the work that depends on them starts.
 
 - [ ] Find an Egyptian lawyer and an independent security reviewer, and set a budget for both.
 - [ ] Name the person who writes and enters the curriculum and exam questions.
-- [ ] Design the office-assisted registration path for members who struggle with email.
+- [ ] Ask the lawyer whether a signed paper form is valid consent for assisted registration.
+- [ ] Ask the lawyer whether showing priest and servant names to anyone with the church link is acceptable.
+- [ ] Get the real consent wording from the lawyer, and load it with `set_consent_wording`.
+- [ ] Decide what happens when the consent wording changes. For now, earlier consent stays valid.
+- [ ] Run `expire_join_requests` on a schedule once hosting exists. Until then, expired requests can't be acted on, but their details stay until it runs.
 - [ ] Confirm Bible licences and find a source for the deuterocanonical books.
 - [ ] Check whether existing curriculum materials need a publisher's permission.
 - [ ] Decide whether a guardian can see a child's confession-father link.
@@ -227,7 +245,7 @@ These need an answer before the work that depends on them starts.
 
 **Assumptions to confirm:**
 
-- Pending accounts cannot see posts, the schedule or the Bible, so visitors cannot look up Divine Liturgy times.
+- People who aren't approved cannot see posts, the schedule or the Bible, so visitors cannot look up Divine Liturgy times.
 - The named publishers who post also maintain the schedule.
 - Confession-father links arrive in stage 2, with pastoral notes.
 - Guardian access arrives in stage 2, with children's accounts.

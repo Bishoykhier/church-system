@@ -6,6 +6,7 @@ from django.contrib.auth import get_user_model
 from django.core.management.base import BaseCommand, CommandError
 
 from churches.models import Church
+from joining.models import ConsentRecord, ConsentWording, JoinSettings
 from register.models import Family, Person, SacramentRecord
 
 FAKE_CHURCHES = ["FAKE Test Church One", "FAKE Test Church Two"]
@@ -29,6 +30,12 @@ class Command(BaseCommand):
             self.stdout.write(f"{'Created' if created else 'Already exists'}: {name}")
 
         church = Church.objects.get(name=FAKE_CHURCHES[0])
+        JoinSettings.objects.get_or_create(church=church)
+        wording, _ = ConsentWording.objects.get_or_create(
+            church=church,
+            version=1,
+            defaults={"text_ar": "نص موافقة تجريبي", "text_en": "FAKE consent wording"},
+        )
         people = {}
         for email, role, is_publisher, name_ar, name_en, born in FAKE_USERS:
             user = self._user(church, email, role, is_publisher)
@@ -42,6 +49,15 @@ class Command(BaseCommand):
                     "email": email,
                     "phone": "+20 100 000 0000",
                     "address": "FAKE address",
+                },
+            )
+            ConsentRecord.objects.get_or_create(
+                user=user,
+                defaults={
+                    "church": church,
+                    "wording": wording,
+                    "source": ConsentRecord.Source.ONLINE,
+                    "person": people[role],
                 },
             )
         self._family_and_sacraments(church, people)
